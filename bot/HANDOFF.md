@@ -19,7 +19,7 @@ It is managed at `/streamer-notis` on the site. The bot runs on Beau's OVH serve
   cache so the database can sleep) and `/api/featured/bot/report` (only on changes), with one key.
 - Pinned streamers first, then most recently live. Five large cards, the rest as lines.
 - Offline needs three failed checks in a row. Pings only for streams under 15 minutes old.
-- Private beta: `FEATURED_ALLOWED_DISCORD_IDS`. The page is noindex and not on the home page.
+- Open to everyone: `FEATURED_ALLOWED_DISCORD_IDS` is `*`. A list of Discord ids limits it again.
 
 ## Tested
 
@@ -44,4 +44,5 @@ Check first that a Kick app token can read `GET /public/v1/channels?slug=`.
 Secrets go straight into Vercel and `bot/.env`, never into chat or git. This repo is public.
 
 Update, December 2026: this is merged and live, and the bot runs on the OVH server as the systemd
-service `streamer-notis`. Still to test with a real server: Discord sign-in, adding the bot, and posting a board.
+service `streamer-notis`. Tested in a real
+server and opened to everyone (`FEATURED_ALLOWED_DISCORD_IDS=*`).

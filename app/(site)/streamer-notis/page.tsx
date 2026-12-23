@@ -8,17 +8,12 @@ import { streamerNotis } from "@/lib/tools";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = {
-  ...pageMeta({
-    title: streamerNotis.seoTitle,
-    description: streamerNotis.description,
-    path: "/streamer-notis",
-    keywords: streamerNotis.keywords,
-  }),
-  // To open it to everyone: set FEATURED_ALLOWED_DISCORD_IDS to *, remove this line and the
-  // Beta tags, and add the page to the sitemap.
-  robots: { index: false, follow: false },
-};
+export const metadata = pageMeta({
+  title: streamerNotis.seoTitle,
+  description: streamerNotis.description,
+  path: "/streamer-notis",
+  keywords: streamerNotis.keywords,
+});
 
 const errors: Record<string, string> = {
   setup: "Discord sign-in isn’t set up on this server yet.",
@@ -53,9 +48,7 @@ export default async function StreamerNotisPage({
       <section className="panel panel-notis panel-hero">
         <div className="panel-copy">
           <img src="/icons/streamer-notis-dark.svg" alt="" width={56} height={56} />
-          <h1>
-            {streamerNotis.name} <span className="tag">Beta</span>
-          </h1>
+          <h1>{streamerNotis.name}</h1>
           <p>
             Show your Discord which of your streamers are live on Twitch and Kick, in one message that
             keeps itself up to date.
@@ -71,8 +64,7 @@ export default async function StreamerNotisPage({
             </a>
           </div>
           <p className="fine">
-            Free. Signing in shares your Discord name and your list of servers, never your messages. It’s
-            invite-only during the beta.
+            Free. Signing in shares your Discord name and your list of servers, never your messages.
           </p>
         </div>
         <BoardSample />

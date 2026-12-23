@@ -77,9 +77,7 @@ export default function HomePage() {
         <section className="panel panel-notis">
           <div className="panel-copy">
             <img src="/icons/streamer-notis-dark.svg" alt="" width={48} height={48} />
-            <h2>
-              {streamerNotis.name} <span className="tag">Beta</span>
-            </h2>
+            <h2>{streamerNotis.name}</h2>
             <p>
               A Discord board that shows which of your streamers are live on Twitch and Kick, and keeps
               itself up to date.

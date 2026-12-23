@@ -9,7 +9,7 @@ Vertical clips from recordings, Twitch and Kick chat in one feed, and a Discord 
 |---|---|---|
 | **Portrait Clip** | Windows app that turns a landscape OBS / Streamlabs recording into a vertical short — facecam on top, gameplay below. No account, no watermark, renders locally. | [Microsoft Store](https://apps.microsoft.com/detail/9NKKV0ZWGV09) · [`/portrait-clip`](https://www.streamingtools.xyz/portrait-clip) · source: [beaudenison/portrait-clip](https://github.com/beaudenison/portrait-clip) |
 | **ChatGG** | Twitch and Kick chat in one feed, with moderation and an OBS overlay for chat and alerts. A separate site. | [chatgg.app](https://chatgg.app) |
-| **Streamer Notis** (private beta) | One Discord message that shows which of your featured streamers are live on Twitch and Kick. Managed on the site, posted by a bot that runs on a small Linux server. | `/streamer-notis` · bot: [`bot/`](bot/README.md) |
+| **Streamer Notis** | One Discord message that shows which of your featured streamers are live on Twitch and Kick. Managed on the site, posted by a bot that runs on a small Linux server. | `/streamer-notis` · bot: [`bot/`](bot/README.md) |
 
 Chat Overlay and Alerts were replaced by ChatGG. `/chat` and `/alerts` redirect, but `/chat/overlay` and
 `/alerts/overlay` stay so browser sources people already have in OBS keep working.

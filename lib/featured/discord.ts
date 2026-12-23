@@ -37,7 +37,7 @@ export function discordConfigured() {
   );
 }
 
-/** Private beta: only these Discord user ids can manage boards. "*" opens it to everyone. */
+/** Who can manage boards: "*" for everyone, or a list of Discord user ids to limit it. */
 export function allowed(discordUserId: string) {
   const list = (process.env.FEATURED_ALLOWED_DISCORD_IDS || "")
     .split(",")
@@ -204,7 +204,7 @@ export async function managedGuilds(): Promise<Guild[] | null> {
 export async function authorizeGuild(guildId: string) {
   const me = await discordViewer();
   if (!me) return { status: 401, error: "Sign in with Discord.", guild: null };
-  if (!allowed(me.id)) return { status: 403, error: "This is a private beta.", guild: null };
+  if (!allowed(me.id)) return { status: 403, error: "This Discord account can’t manage boards.", guild: null };
   const guilds = await managedGuilds();
   if (!guilds) return { status: 503, error: "Discord did not answer. Try again.", guild: null };
   const guild = guilds.find((item) => item.id === guildId);

@@ -152,7 +152,7 @@ export default function FeaturedDashboard() {
   if (!account.allowed) {
     return (
       <div className="card">
-        <h2>You’re not on the beta list yet</h2>
+        <h2>This account can’t manage boards</h2>
         <p>
           Send your Discord ID to <a href="https://x.com/beaudenison">@beaudenison</a> to ask for access.
         </p>
