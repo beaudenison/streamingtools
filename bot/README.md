@@ -1,7 +1,7 @@
-# Featured Streamers bot
+# Streamer Notis bot
 
 Keeps one Discord message up to date with who is live on Twitch and Kick. Boards are set up at
-[streamingtools.xyz/featured](https://www.streamingtools.xyz/featured). This is the part that talks to Discord.
+[streamingtools.xyz/streamer-notis](https://www.streamingtools.xyz/streamer-notis). This is the part that talks to Discord.
 
 It runs on a Raspberry Pi, or any Linux machine with systemd that stays on. It only makes outgoing
 connections, so there are no ports to open on the router.
@@ -58,22 +58,22 @@ Keep the whole repo. The bot uses `lib/featured/board.ts` from the site.
 
 ## Add it to a server
 
-1. Sign in at `/featured`, pick the server, and use **Add the bot**.
+1. Sign in at `/streamer-notis`, pick the server, and use **Add the bot**.
 2. Wait up to a minute, then use **I added it**.
 3. Pick a channel, add streamers, and save.
 
 The bot needs View Channel, Send Messages, Embed Links, Attach Files and Read Message History in
 that channel. For pings, the role has to allow anyone to mention it.
 
-In Discord, people with Manage Server can use `/featured refresh` to redraw the board and
-`/featured dashboard` to get the link.
+In Discord, people with Manage Server can use `/notis refresh` to redraw the board and
+`/notis dashboard` to get the link.
 
 ## Day to day
 
 ```bash
-systemctl status featured-bot          # is it running?
-journalctl -u featured-bot -f          # live log
-sudo systemctl restart featured-bot    # after changing .env
+systemctl status streamer-notis          # is it running?
+journalctl -u streamer-notis -f          # live log
+sudo systemctl restart streamer-notis    # after changing .env
 ```
 
 It starts by itself after a reboot. To update:
@@ -85,8 +85,8 @@ cd ~/streamingtools && git pull && bot/install.sh
 To remove it:
 
 ```bash
-sudo systemctl disable --now featured-bot
-sudo rm /etc/systemd/system/featured-bot.service
+sudo systemctl disable --now streamer-notis
+sudo rm /etc/systemd/system/streamer-notis.service
 sudo systemctl daemon-reload
 ```
 
@@ -102,7 +102,7 @@ A healthy log says `Signed in as …` and then stays quiet.
 | `Missing in .env: …` | Fill in those values, then restart |
 | `An invalid token was provided` or `TOKEN_INVALID` | `DISCORD_TOKEN` is wrong or was reset |
 | `config: site … 401` | `FEATURED_BOT_KEY` doesn't match Vercel, is under 32 characters, or the site was not redeployed after adding it |
-| `config: site … 404` | The site is not deployed with Featured Streamers yet |
+| `config: site … 404` | The site is not deployed with Streamer Notis yet |
 | `config: fetch failed` | No internet, or `SITE_URL` redirects. Use the `www` address |
 | `twitch: token …` / `kick: token …` | The client id or secret for that platform is wrong |
 | `kick: api.kick.com 401` or `403` | Kick refused the app's access to channel info |

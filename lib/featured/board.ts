@@ -64,7 +64,7 @@ export const maxFeatured = 5;
 export const defaultBoard: BoardSettings = {
   channelId: "",
   pingRoleId: "",
-  title: "Featured Streamers",
+  title: "Streamer Notis",
   accent: "#11ad32",
   showOffline: true,
   streamers: [],

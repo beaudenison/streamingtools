@@ -161,8 +161,8 @@ async function addCommands(guild: Guild) {
   try {
     await guild.commands.set([
       {
-        name: "featured",
-        description: "Featured Streamers board",
+        name: "notis",
+        description: "Streamer Notis board",
         defaultMemberPermissions: PermissionFlagsBits.ManageGuild,
         options: [
           { type: 1, name: "refresh", description: "Redraw the board now" },
@@ -179,14 +179,14 @@ client.on(Events.MessageDelete, (message) => boards.lost(message.id));
 client.on(Events.GuildCreate, addCommands);
 client.on(Events.Error, (error) => warn("discord", error));
 client.on(Events.InteractionCreate, async (interaction) => {
-  if (!interaction.isChatInputCommand() || interaction.commandName !== "featured") return;
+  if (!interaction.isChatInputCommand() || interaction.commandName !== "notis") return;
   const refresh = interaction.options.getSubcommand() === "refresh";
   if (refresh && interaction.guildId) forced.add(interaction.guildId);
   await interaction
     .reply({
       content: refresh
         ? "The board will redraw within 30 seconds."
-        : `${siteUrl}/featured`,
+        : `${siteUrl}/streamer-notis`,
       flags: MessageFlags.Ephemeral,
     })
     .catch((error) => warn("reply", error));

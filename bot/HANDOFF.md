@@ -1,15 +1,15 @@
-# Featured Streamers handoff
+# Streamer Notis handoff
 
 Branch `featured-streamers`. Not merged, not deployed. Merging to `main` deploys to production.
 
 ## What it is
 
 One Discord message (Components V2) that shows which featured streamers are live on Twitch and Kick.
-It is managed at `/featured` on the site. The bot runs on Beau's Raspberry Pi.
+It is managed at `/streamer-notis` on the site. The bot runs on Beau's Raspberry Pi.
 
 - `lib/featured/board.ts`: types, validation and ordering, shared by site and bot. Keep it import-free.
 - `lib/featured/*`, `app/api/featured/*`: Discord sign-in, permission checks, board storage, bot endpoints
-- `components/featured/*`, `app/(site)/featured`: the dashboard
+- `components/featured/*`, `app/(site)/streamer-notis`: the dashboard
 - `bot/`: the bot. Node 22.18+ runs the TypeScript directly, with no build step.
 - `db/schema.sql`: four new `featured_*` tables, applied automatically on first connection
 

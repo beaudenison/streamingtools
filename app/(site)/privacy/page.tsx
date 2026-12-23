@@ -108,7 +108,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="notes">
-        <h2>Featured Streamers</h2>
+        <h2>Streamer Notis</h2>
         <ul>
           <li>
             Sign in with Discord stores your Discord id, display name, the names

@@ -80,7 +80,7 @@ create table if not exists alert_events (
 create index if not exists alert_events_pull
   on alert_events (user_id, created_at);
 
--- Featured Streamers. Discord sign-in is separate from the Twitch / Kick one.
+-- Streamer Notis. Discord sign-in is separate from the Twitch / Kick one.
 create table if not exists featured_sessions (
   id uuid primary key,
   token_hash text not null unique,

@@ -58,7 +58,7 @@ export default function BoardPreview({
 
   return (
     <div className="fs-preview" style={{ borderLeftColor: settings.accent }}>
-      <p className="fs-title">⭐ {settings.title || "Featured Streamers"}</p>
+      <p className="fs-title">⭐ {settings.title || "Streamer Notis"}</p>
       <p className="fs-dim">{count ? `${count} live now` : "Nobody is live right now"}</p>
       {plan.featured.map((item) => (
         <div className="fs-live" key={item.streamer.id}>

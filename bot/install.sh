@@ -20,9 +20,9 @@ if [ ! -f .env ]; then
 fi
 chmod 600 .env
 
-sudo tee /etc/systemd/system/featured-bot.service >/dev/null <<UNIT
+sudo tee /etc/systemd/system/streamer-notis.service >/dev/null <<UNIT
 [Unit]
-Description=Featured Streamers Discord bot
+Description=Streamer Notis Discord bot
 Wants=network-online.target
 After=network-online.target
 StartLimitIntervalSec=0
@@ -42,7 +42,7 @@ WantedBy=multi-user.target
 UNIT
 
 sudo systemctl daemon-reload
-sudo systemctl enable featured-bot
-sudo systemctl restart featured-bot
+sudo systemctl enable streamer-notis
+sudo systemctl restart streamer-notis
 sleep 5
-systemctl --no-pager --lines=10 status featured-bot || true
+systemctl --no-pager --lines=10 status streamer-notis || true

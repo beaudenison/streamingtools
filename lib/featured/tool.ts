@@ -2,14 +2,14 @@ import type { Tool } from "@/lib/tools";
 
 // Not in the `tools` list yet, so the home page does not show it during the private beta.
 export const featured: Tool = {
-  name: "Featured Streamers",
-  slug: "featured",
+  name: "Streamer Notis",
+  slug: "streamer-notis",
   blurb: "A Discord board that shows who is live on Twitch and Kick.",
-  seoTitle: "Featured Streamers board for Discord",
+  seoTitle: "Streamer Notis board for Discord",
   description:
     "One Discord message that shows which of your featured streamers are live, with the stream title, a screenshot, and links for Twitch and Kick.",
   keywords: ["Discord live board", "Twitch live alert", "Kick live alert", "featured streamers"],
-  href: "/featured",
+  href: "/streamer-notis",
   icon: "/icons/featured.svg",
   kind: "web",
   cta: "Open",

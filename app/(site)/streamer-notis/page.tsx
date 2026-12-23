@@ -10,7 +10,7 @@ export const metadata = {
   ...pageMeta({
     title: featured.seoTitle,
     description: featured.description,
-    path: "/featured",
+    path: "/streamer-notis",
     keywords: featured.keywords,
   }),
   // Remove this line, and add the tool to `tools` and the sitemap, to open it to everyone.
