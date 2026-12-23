@@ -1019,7 +1019,7 @@ html:has(.alert-overlay-root) body {
   align-items: center;
   gap: 14px;
   padding: 14px 0;
-  background: rgba(0, 0, 0, 0.82);
+  background: var(--bg);
 }
 
 @keyframes alert-in {

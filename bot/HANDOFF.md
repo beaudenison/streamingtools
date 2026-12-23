@@ -31,12 +31,12 @@ Check first that a Kick app token can read `GET /public/v1/channels?slug=`.
 
 ## To do
 
-1. `.fs-save` in `app/globals.css`: make the background solid. Text shows through it.
-2. Write `bot/README.md` (`install.sh` points to it, including for installing Node) and add the
-   tool to the main README.
+1. Done: solid `.fs-save` background.
+2. Done: `bot/README.md` and the main README. Also fixed `.vercelignore`: `bot` matched
+   `app/api/featured/bot` too, so Vercel left out the bot endpoints. It has to stay `/bot`.
 3. Beau creates the Discord app: bot token, client id and secret, and the redirect
    `https://www.streamingtools.xyz/api/featured/auth/callback`.
-4. Beau adds to Vercel: `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `FEATURED_BOT_KEY`,
+4. Beau adds to Vercel (Production): `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `FEATURED_BOT_KEY`,
    `FEATURED_ALLOWED_DISCORD_IDS`.
 5. Merge when Beau says so, then on the Pi: clone, `bot/install.sh`, fill in `bot/.env`, run it again.
 6. Try it in a private channel with a real stream.
