@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/chat", destination: "https://chatgg.app", permanent: false },
       { source: "/alerts", destination: "/", permanent: false },
+      { source: "/account", destination: "/", permanent: false },
     ];
   },
   async headers() {

@@ -70,38 +70,41 @@ const shots = [
 
 export default function PortraitClipPage() {
   return (
-    <main className="wrap main" id="content">
+    <main id="content">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(appJsonLd) }}
       />
-      <section className="panel panel-clip panel-hero">
-        <div className="panel-copy">
-          <img src={portraitClip.icon} alt="" width={56} height={56} />
-          <h1>{portraitClip.name}</h1>
-          <p>
-            Turn your OBS and Streamlabs recordings into vertical clips for TikTok, YouTube Shorts, and
-            Instagram Reels.
-          </p>
-          <div className="actions">
-            <a className="btn" href={storeUrl} target="_blank" rel="noopener noreferrer">
-              Get it on Microsoft Store
-            </a>
+      <section className="band band-clip band-first">
+        <div className="wrap band-tall">
+          <div className="band-copy band-split">
+            <h1>{portraitClip.name}</h1>
+            <div>
+              <p>
+                Turn your OBS and Streamlabs recordings into vertical clips for TikTok, YouTube Shorts,
+                and Instagram Reels.
+              </p>
+              <div className="actions">
+                <a className="btn" href={storeUrl} target="_blank" rel="noopener noreferrer">
+                  Get it on Microsoft Store
+                </a>
+              </div>
+              <p className="fine">
+                Free for Windows 10 and 11. No account, no watermark. You can also{" "}
+                <a href={installerUrl} target="_blank" rel="noopener noreferrer">
+                  download the installer
+                </a>
+                .
+              </p>
+            </div>
           </div>
-          <p className="fine">
-            Free for Windows 10 and 11. No account, no watermark. You can also{" "}
-            <a href={installerUrl} target="_blank" rel="noopener noreferrer">
-              download the installer
-            </a>
-            .
-          </p>
+          <VerticalCut />
         </div>
-        <VerticalCut />
       </section>
 
       <Steps title="From recording to clip" items={portraitClip.steps} />
 
-      <section className="block">
+      <section className="wrap block">
         <h2>Inside the app</h2>
         <img
           className="shot"
@@ -126,11 +129,13 @@ export default function PortraitClipPage() {
 
       <Faq items={portraitClip.faqs} />
 
-      <section className="closer">
-        <h2>Make your first clip</h2>
-        <a className="btn" href={storeUrl} target="_blank" rel="noopener noreferrer">
-          Get it on Microsoft Store
-        </a>
+      <section className="band band-clip band-end">
+        <div className="wrap closer">
+          <h2>Make your first clip</h2>
+          <a className="btn" href={storeUrl} target="_blank" rel="noopener noreferrer">
+            Get it on Microsoft Store
+          </a>
+        </div>
       </section>
     </main>
   );

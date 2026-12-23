@@ -12,7 +12,8 @@ Vertical clips from recordings, Twitch and Kick chat in one feed, and a Discord 
 | **Streamer Notis** | One Discord message that shows which of your featured streamers are live on Twitch and Kick. Managed on the site, posted by a bot that runs on a small Linux server. | `/streamer-notis` · bot: [`bot/`](bot/README.md) |
 
 Chat Overlay and Alerts were replaced by ChatGG. `/chat` and `/alerts` redirect, but `/chat/overlay` and
-`/alerts/overlay` stay so browser sources people already have in OBS keep working.
+`/alerts/overlay` stay so browser sources people already have in OBS keep working. New Twitch and Kick sign-ins are closed. To delete someone's old one,
+delete their row in `users`, which takes everything else with it.
 
 ## Stack
 
@@ -25,10 +26,10 @@ Chat Overlay and Alerts were replaced by ChatGG. `/chat` and `/alerts` redirect,
 ## Project layout
 
 ```
-app/(site)/        public pages: home, portrait-clip, streamer-notis, account, privacy, terms
+app/(site)/        public pages: home, portrait-clip, streamer-notis, privacy, terms
 app/chat/overlay   the older chat browser source, kept for existing OBS setups
 app/alerts/overlay the older alerts browser source, kept for existing OBS setups
-app/api/           auth (Twitch, Kick), webhooks, overlay config, account, cron, featured
+app/api/           webhooks, overlay settings, cron, featured (Streamer Notis)
 bot/               the Streamer Notis Discord bot, not deployed to Vercel
 components/        UI (header/footer, samples, overlay feeds, board dashboard)
 lib/               chat parsing, alert mapping, auth, db, SEO, tool definitions (lib/tools.ts)
@@ -49,15 +50,14 @@ The public pages work without any env vars. Sign-in, alerts and Streamer Notis n
 |---|---|
 | `DATABASE_URL` | Postgres connection string |
 | `TOKEN_KEY` | Encrypts stored OAuth tokens (16+ random characters) |
-| `TWITCH_CLIENT_ID` / `TWITCH_CLIENT_SECRET` | Twitch sign-in and EventSub |
-| `KICK_CLIENT_ID` / `KICK_CLIENT_SECRET` | Kick sign-in and webhooks |
+| `TWITCH_CLIENT_ID` / `TWITCH_CLIENT_SECRET` | Twitch lookups, badges, and refreshing older sign-ins |
+| `KICK_CLIENT_ID` / `KICK_CLIENT_SECRET` | Kick lookups and refreshing older sign-ins |
 | `CRON_SECRET` | Protects `/api/cron/refresh` in production |
 | `DISCORD_CLIENT_ID` / `DISCORD_CLIENT_SECRET` | Discord sign-in on `/streamer-notis` |
 | `FEATURED_BOT_KEY` | Shared with the bot, 32+ characters (`openssl rand -hex 32`) |
 | `FEATURED_ALLOWED_DISCORD_IDS` | Discord user ids that can manage boards, separated by commas. `*` allows everyone |
 
-OAuth redirect URLs are `<origin>/api/auth/twitch/callback`, `<origin>/api/auth/kick/callback` and
-`<origin>/api/featured/auth/callback` (Discord).
+The Discord OAuth redirect URL is `<origin>/api/featured/auth/callback`.
 
 ## Deploying
 

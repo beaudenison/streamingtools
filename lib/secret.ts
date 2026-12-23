@@ -44,11 +44,3 @@ export function safeEqual(a: string, b: string) {
   if (left.length !== right.length) return false;
   return timingSafeEqual(left, right);
 }
-
-export function codeVerifier() {
-  return randomBytes(32).toString("base64url");
-}
-
-export function codeChallenge(verifier: string) {
-  return createHash("sha256").update(verifier).digest("base64url");
-}

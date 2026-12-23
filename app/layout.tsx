@@ -12,8 +12,15 @@ const sans = localFont({
   display: "swap",
 });
 
+const display = localFont({
+  src: "./fonts/unbounded.woff2",
+  weight: "200 900",
+  variable: "--font-display",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
-  themeColor: "#0c0c0d",
+  themeColor: "#130f1f",
   colorScheme: "dark",
 };
 
@@ -90,7 +97,6 @@ const websiteJsonLd = {
       url: "https://x.com/beaudenison",
       sameAs: [
         "https://x.com/beaudenison",
-        "https://t.me/beaudenison",
         "https://github.com/beaudenison",
       ],
     },
@@ -103,7 +109,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={sans.variable}>
+    <html lang="en" className={`${sans.variable} ${display.variable}`}>
       <body>
         <script
           type="application/ld+json"

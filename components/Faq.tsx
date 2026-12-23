@@ -2,9 +2,9 @@ import type { Faq as FaqItem } from "@/lib/seo";
 
 export default function Faq({ items }: { items: FaqItem[] }) {
   return (
-    <section className="block">
+    <section className="wrap block faq">
       <h2>Questions</h2>
-      <dl className="faq">
+      <dl>
         {items.map((item) => (
           <div key={item.q}>
             <dt>{item.q}</dt>

@@ -32,42 +32,45 @@ export default async function StreamerNotisPage({
 
   if (viewer) {
     return (
-      <main className="wrap main" id="content">
-        <div className="page-title">
-          <img src={streamerNotis.icon} alt="" width={40} height={40} />
-          <h1>{streamerNotis.name}</h1>
+      <main className="main" id="content">
+        <div className="wrap">
+          <div className="page-title">
+            <img src={streamerNotis.icon} alt="" width={52} height={52} />
+            <h1>{streamerNotis.name}</h1>
+          </div>
+          <FeaturedDashboard />
         </div>
-        <FeaturedDashboard />
         <Faq items={streamerNotis.faqs} />
       </main>
     );
   }
 
   return (
-    <main className="wrap main" id="content">
-      <section className="panel panel-notis panel-hero">
-        <div className="panel-copy">
-          <img src="/icons/streamer-notis-dark.svg" alt="" width={56} height={56} />
-          <h1>{streamerNotis.name}</h1>
-          <p>
-            Show your Discord which of your streamers are live on Twitch and Kick, in one message that
-            keeps itself up to date.
-          </p>
-          {error ? (
-            <p className="notice" role="alert">
-              {error}
+    <main id="content">
+      <section className="band band-notis band-first">
+        <div className="wrap band-side">
+          <div className="band-copy">
+            <h1>{streamerNotis.name}</h1>
+            <p>
+              Show your Discord which of your streamers are live on Twitch and Kick, in one message that
+              keeps itself up to date.
             </p>
-          ) : null}
-          <div className="actions">
-            <a className="btn" href="/api/featured/auth">
-              Sign in with Discord
-            </a>
+            {error ? (
+              <p className="notice" role="alert">
+                {error}
+              </p>
+            ) : null}
+            <div className="actions">
+              <a className="btn" href="/api/featured/auth">
+                Sign in with Discord
+              </a>
+            </div>
+            <p className="fine">
+              Free. Signing in shares your Discord name and your list of servers, never your messages.
+            </p>
           </div>
-          <p className="fine">
-            Free. Signing in shares your Discord name and your list of servers, never your messages.
-          </p>
+          <BoardSample />
         </div>
-        <BoardSample />
       </section>
       <Steps title="Set up in three steps" items={streamerNotis.steps} />
       <Faq items={streamerNotis.faqs} />

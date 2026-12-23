@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 
 const privacyDescription =
@@ -16,7 +15,7 @@ export default function PrivacyPage() {
       <div className="intro">
         <h1>Privacy</h1>
         <p>
-          How Portrait Clip, Streamer Notis, and this website handle your information. Updated December 22,
+          How Portrait Clip, Streamer Notis, and this website handle your information. Updated December 23,
           2026.
         </p>
       </div>
@@ -86,8 +85,8 @@ export default function PrivacyPage() {
       <section className="prose">
         <h2>Older Chat Overlay and Alerts</h2>
         <p>
-          These are no longer offered, but overlays already set up in OBS keep working. You can{" "}
-          <Link href="/account">see or delete your sign-in</Link> at any time.
+          These are no longer offered, but overlays already set up in OBS keep working. To have your
+          sign-in and settings deleted, message <a href="https://x.com/beaudenison">@beaudenison</a> on X.
         </p>
         <ul>
           <li>
@@ -98,7 +97,7 @@ export default function PrivacyPage() {
             The channel name is not saved.
           </li>
           <li>
-            A sign-in stores the Twitch or Kick id, login, and display name, the
+            An older sign-in keeps the Twitch or Kick id, login, and display name, the
             permissions you granted, and encrypted access and refresh tokens.
           </li>
           <li>
@@ -109,11 +108,6 @@ export default function PrivacyPage() {
             An alert keeps the name, event type, amount, and message long enough
             for the overlay to show it, then it is deleted. Chat messages are not
             stored.
-          </li>
-          <li>
-            Disconnect and Delete remove the tokens and the webhook subscriptions.
-            Disconnecting the last channel deletes the saved chat look and the
-            alert link.
           </li>
         </ul>
       </section>

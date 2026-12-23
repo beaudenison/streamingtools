@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ChatSample from "@/components/ChatSample";
 import BoardSample from "@/components/featured/BoardSample";
+import Stage from "@/components/Stage";
 import VerticalCut from "@/components/VerticalCut";
 import { jsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -25,41 +26,40 @@ const listJsonLd = {
 
 export default function HomePage() {
   return (
-    <main className="wrap main" id="content">
+    <main id="content">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(listJsonLd) }}
       />
-      <div className="intro">
-        <h1>Free tools for your stream</h1>
-        <p>Make clips, keep up with chat, and tell your Discord who’s live.</p>
-      </div>
+      <Stage />
 
-      <div className="panels">
-        <section className="panel panel-clip">
-          <div className="panel-copy">
-            <img src={portraitClip.icon} alt="" width={48} height={48} />
+      <section className="band band-clip">
+        <div className="wrap band-tall">
+          <div className="band-copy band-split">
             <h2>{portraitClip.name}</h2>
-            <p>
-              Turn a stream recording into a vertical clip for TikTok, Shorts, and Reels. Your camera
-              goes on top, the gameplay goes below.
-            </p>
-            <div className="actions">
-              <a className="btn" href={storeUrl} target="_blank" rel="noopener noreferrer">
-                Get it on Microsoft Store
-              </a>
-              <Link className="btn btn-quiet" href={portraitClip.href}>
-                See how it works
-              </Link>
+            <div>
+              <p>
+                Turn a stream recording into a vertical clip for TikTok, Shorts, and Reels. Your camera
+                goes on top, the gameplay goes below.
+              </p>
+              <div className="actions">
+                <a className="btn" href={storeUrl} target="_blank" rel="noopener noreferrer">
+                  Get it on Microsoft Store
+                </a>
+                <Link className="btn btn-quiet" href={portraitClip.href}>
+                  See how it works
+                </Link>
+              </div>
+              <p className="fine">Free for Windows. No account, no watermark.</p>
             </div>
-            <p className="fine">Free for Windows. No account, no watermark.</p>
           </div>
           <VerticalCut />
-        </section>
+        </div>
+      </section>
 
-        <section className="panel panel-chat">
-          <div className="panel-copy">
-            <img src={chatGG.icon} alt="" width={48} height={48} />
+      <section className="band band-chat">
+        <div className="wrap band-side">
+          <div className="band-copy">
             <h2>{chatGG.name}</h2>
             <p>
               Read, reply to, and moderate Twitch and Kick chat in one feed. One OBS overlay puts chat,
@@ -72,11 +72,12 @@ export default function HomePage() {
             </div>
           </div>
           <ChatSample />
-        </section>
+        </div>
+      </section>
 
-        <section className="panel panel-notis">
-          <div className="panel-copy">
-            <img src="/icons/streamer-notis-dark.svg" alt="" width={48} height={48} />
+      <section className="band band-notis">
+        <div className="wrap band-side">
+          <div className="band-copy">
             <h2>{streamerNotis.name}</h2>
             <p>
               A Discord board that shows which of your streamers are live on Twitch and Kick, and keeps
@@ -89,13 +90,8 @@ export default function HomePage() {
             </div>
           </div>
           <BoardSample />
-        </section>
-      </div>
-
-      <p className="moved">
-        Looking for Chat Overlay or Alerts? <a href={chatggUrl}>ChatGG</a> does both now. Links already
-        in your OBS still work, and you can <Link href="/account">manage your old sign-in</Link>.
-      </p>
+        </div>
+      </section>
     </main>
   );
 }

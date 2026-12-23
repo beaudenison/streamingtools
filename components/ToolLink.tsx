@@ -6,15 +6,17 @@ import { isExternal } from "@/lib/tools";
 export default function ToolLink({
   href,
   className,
+  current,
   children,
 }: {
   href: string;
   className?: string;
+  current?: boolean;
   children: ReactNode;
 }) {
   if (!isExternal(href)) {
     return (
-      <Link href={href} className={className}>
+      <Link href={href} className={className} aria-current={current ? "page" : undefined}>
         {children}
       </Link>
     );
