@@ -818,6 +818,210 @@ html:has(.alert-overlay-root) body {
   letter-spacing: -0.03em;
 }
 
+.fs-block {
+  margin-top: 40px;
+}
+
+.fs-account {
+  display: flex;
+  align-items: end;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.fs-account .hint {
+  line-height: 36px;
+}
+
+.fs-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+}
+
+.fs-status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #6b6b6b;
+}
+
+.fs-status i.is-on {
+  background: var(--accent);
+}
+
+.fs-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: rgba(224, 82, 82, 0.14);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.fs-section,
+.fs-streamers {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.fs-section > h3 {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.fs-section .hint,
+.fs-save .hint {
+  margin: 0;
+}
+
+.fs-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fs-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--glass);
+  cursor: grab;
+}
+
+.fs-list li.is-dragged {
+  opacity: 0.5;
+}
+
+.fs-who {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.fs-who b {
+  font-weight: 500;
+}
+
+.fs-who span {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--muted);
+}
+
+.fs-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fs-row-actions .chat-chip.is-on {
+  background: var(--accent-dim);
+}
+
+.fs-row-actions .chat-chip:disabled,
+.fs-save .btn:disabled,
+.fs-add .btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.fs-add {
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+}
+
+.fs-preview {
+  max-width: 520px;
+  padding: 16px;
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: #17181b;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.fs-preview p {
+  margin: 0;
+}
+
+.fs-title {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.fs-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.fs-dim {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.fs-live {
+  display: grid;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.fs-preview .fs-live {
+  margin-top: 12px;
+}
+
+.fs-live img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.fs-watches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fs-watch {
+  padding: 7px 12px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+}
+
+.fs-save {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  background: rgba(0, 0, 0, 0.82);
+}
+
 @keyframes alert-in {
   from {
     opacity: 0;
@@ -892,9 +1096,14 @@ html:has(.alert-overlay-root) body {
     grid-template-columns: 1fr;
   }
 
+  .fs-add,
   .chat-controls,
   .chat-row {
     grid-template-columns: 1fr;
+  }
+
+  .fs-account {
+    justify-content: space-between;
   }
 
   .chat-stage {

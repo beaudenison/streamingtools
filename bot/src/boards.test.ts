@@ -1,0 +1,115 @@
+import assert from "node:assert/strict";
+import test, { mock } from "node:test";
+import { Client, MessagePayload } from "discord.js";
+import { defaultBoard, liveKey, type LiveMap } from "../../lib/featured/board.ts";
+import { createBoards } from "./boards.ts";
+import type { State } from "./state.ts";
+
+const role = "123456789012345678";
+const jpg = Buffer.from([0xff, 0xd8, 0xff]);
+
+function fake() {
+  const log: Array<{ what: string; id: string; options?: any }> = [];
+  const messages = new Map<string, any>();
+  let count = 0;
+  let fail = 0;
+  const channel = (id: string) => ({
+    isSendable: () => true,
+    isDMBased: () => false,
+    async send(options: any) {
+      if (fail) throw Object.assign(new Error("no"), { code: fail });
+      const message = { id: `${id}-${(count += 1)}`, options };
+      messages.set(message.id, message);
+      log.push({ what: "send", id: message.id, options });
+      return message;
+    },
+    messages: {
+      async edit(messageId: string, options: any) {
+        if (!messages.has(messageId)) throw Object.assign(new Error("gone"), { code: 10008 });
+        log.push({ what: "edit", id: messageId, options });
+      },
+      async delete(messageId: string) {
+        messages.delete(messageId);
+        log.push({ what: "delete", id: messageId });
+      },
+      fetch: async () => ({ find: () => undefined }),
+    },
+  });
+  const client = { user: { id: "me" }, channels: { fetch: async (id: string) => channel(id) } };
+  const state: State = { config: null, tracked: {}, boards: {} };
+  return {
+    log,
+    messages,
+    state,
+    setFail: (code: number) => (fail = code),
+    boards: createBoards(client as unknown as Client, state),
+  };
+}
+
+test("one message is posted, then edited, moved and restored", async () => {
+  mock.method(globalThis, "fetch", async () =>
+    new Response(jpg, { headers: { "content-type": "image/jpeg" } }),
+  );
+  const { boards, log, messages, state, setFail } = fake();
+  const settings = {
+    ...defaultBoard,
+    channelId: "c1",
+    pingRoleId: role,
+    streamers: [{ id: "a", name: "A", twitch: "a", kick: "a", pinned: false }],
+  };
+  const on: LiveMap = {
+    [liveKey("twitch", "a")]: {
+      platform: "twitch", title: "T", game: "G", thumbnail: "https://static-cdn.jtvnw.net/x.jpg", startedAt: Date.now() - 60_000,
+    },
+  };
+
+  const first = await boards.sync("g", settings, {});
+  assert.equal(first?.live.length, 0);
+  assert.deepEqual(log.map((item) => item.what), ["send"]);
+
+  assert.equal(await boards.sync("g", settings, {}), null);
+  assert.equal(log.length, 1, "nothing changed, nothing sent");
+
+  const live = await boards.sync("g", settings, on);
+  assert.equal(live?.live[0].id, "a");
+  assert.deepEqual(log.map((item) => item.what), ["send", "edit", "send"]);
+  assert.equal(log[1].options.files.length, 1);
+  assert.deepEqual(log[2].options.allowedMentions, { roles: [role] });
+
+  await boards.sync("g", settings, on);
+  assert.equal(log.length, 3, "one ping only");
+
+  await boards.sync("g", settings, {});
+  assert.equal(log.at(-1)?.what, "delete", "the ping goes away with the stream");
+  assert.equal(messages.size, 1);
+
+  messages.clear();
+  boards.lost(state.boards.g.messageId);
+  await boards.sync("g", settings, {});
+  assert.equal(messages.size, 1, "a deleted board comes back");
+
+  await boards.sync("g", { ...settings, channelId: "c2" }, {});
+  assert.deepEqual([...messages.keys()].map((id) => id.slice(0, 2)), ["c2"], "moved, not copied");
+
+  setFail(50013);
+  const failed = await boards.sync("g", { ...settings, channelId: "c3" }, {});
+  assert.match(failed?.error ?? "", /can’t post/);
+  setFail(0);
+  const fixed = await boards.sync("g", { ...settings, channelId: "c3" }, {});
+  assert.equal(fixed?.error, "");
+
+  await boards.sync("g", { ...settings, channelId: "" }, {});
+  assert.equal(messages.size, 0, "off removes the board");
+
+  // discord.js has to accept the raw components and keep them as they are.
+  const client = new Client({ intents: [] });
+  const target = { client, constructor: {} } as any;
+  const payload = MessagePayload.create(target, log[1].options).resolveBody() as any;
+  const inner = payload.body.components[0].components;
+  assert.equal(payload.body.flags, 32768);
+  assert.deepEqual(inner.map((item: any) => item.type), [10, 14, 10, 12, 1]);
+  assert.match(inner[3].items[0].media.url, /^attachment:\/\/live-a-\d+\.jpg$/);
+  assert.equal(inner[4].components[0].url, "https://www.twitch.tv/a");
+  await client.destroy();
+  mock.restoreAll();
+});

@@ -20,8 +20,8 @@ export default function PrivacyPage() {
       <div className="tool-hero">
         <h1>Privacy</h1>
         <p className="lede">
-          How Portrait Clip and this website handle information. Updated November
-          11, 2026.
+          How Portrait Clip and this website handle information. Updated December
+          22, 2026.
         </p>
       </div>
 
@@ -104,6 +104,25 @@ export default function PrivacyPage() {
             Disconnecting the last channel deletes the saved chat look and the
             alert link.
           </li>
+        </ul>
+      </section>
+
+      <section className="notes">
+        <h2>Featured Streamers</h2>
+        <ul>
+          <li>
+            Sign in with Discord stores your Discord id, display name, the names
+            of servers you can manage, and an encrypted access token. They are
+            deleted when you sign out, or after 7 days.
+          </li>
+          <li>
+            For each server with the bot, the site stores the server name, the
+            channels and roles you can pick, the board settings, and the public
+            Twitch and Kick channel names on the board. Removing the bot deletes
+            the channel and role list. The board settings stay in case you add it
+            back.
+          </li>
+          <li>The bot does not read or store Discord messages from people.</li>
         </ul>
       </section>
 

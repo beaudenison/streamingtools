@@ -253,4 +253,5 @@ export async function pruneExpired() {
   if (!database) return;
   await database`delete from sessions where expires_at < now()`;
   await database`delete from oauth_states where expires_at < now()`;
+  await database`delete from featured_sessions where expires_at < now()`;
 }

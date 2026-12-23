@@ -79,3 +79,39 @@ create table if not exists alert_events (
 
 create index if not exists alert_events_pull
   on alert_events (user_id, created_at);
+
+-- Featured Streamers. Discord sign-in is separate from the Twitch / Kick one.
+create table if not exists featured_sessions (
+  id uuid primary key,
+  token_hash text not null unique,
+  discord_user_id text not null,
+  discord_name text not null,
+  access_token_enc text not null,
+  guilds jsonb,
+  guilds_at timestamptz,
+  expires_at timestamptz not null,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists featured_boards (
+  guild_id text primary key,
+  settings jsonb not null,
+  revision integer not null default 1,
+  updated_at timestamptz not null default now()
+);
+
+-- Written by the bot: what it can see in each server, and what is on the board.
+create table if not exists featured_guilds (
+  guild_id text primary key,
+  name text not null,
+  channels jsonb not null,
+  roles jsonb not null,
+  report jsonb,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists featured_bot (
+  id integer primary key check (id = 1),
+  seen_at timestamptz,
+  asked_at timestamptz
+);
