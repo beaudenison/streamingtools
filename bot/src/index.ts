@@ -4,9 +4,9 @@ import {
   Client,
   Events,
   GatewayIntentBits,
+  InteractionContextType,
   MessageFlags,
   PermissionFlagsBits,
-  type Guild,
 } from "discord.js";
 import type { BoardReport, Platform } from "../../lib/featured/board.ts";
 import { createBoards } from "./boards.ts";
@@ -157,12 +157,14 @@ async function loop() {
   }
 }
 
-async function addCommands(guild: Guild) {
+// Registered for every server at once. Discord only counts global commands for its App Directory.
+async function addCommands(ready: Client<true>) {
   try {
-    await guild.commands.set([
+    await ready.application.commands.set([
       {
         name: "notis",
         description: "Streamer Notis board",
+        contexts: [InteractionContextType.Guild],
         defaultMemberPermissions: PermissionFlagsBits.ManageGuild,
         options: [
           { type: 1, name: "refresh", description: "Redraw the board now" },
@@ -170,13 +172,14 @@ async function addCommands(guild: Guild) {
         ],
       },
     ]);
+    // Older versions added the command per server, which would now show it twice.
+    for (const guild of ready.guilds.cache.values()) await guild.commands.set([]);
   } catch (error) {
-    warn(`commands ${guild.id}`, error);
+    warn("commands", error);
   }
 }
 
 client.on(Events.MessageDelete, (message) => boards.lost(message.id));
-client.on(Events.GuildCreate, addCommands);
 client.on(Events.Error, (error) => warn("discord", error));
 client.on(Events.InteractionCreate, async (interaction) => {
   if (!interaction.isChatInputCommand() || interaction.commandName !== "notis") return;
@@ -193,7 +196,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
 });
 client.once(Events.ClientReady, async (ready) => {
   console.log(`Signed in as ${ready.user.tag} in ${ready.guilds.cache.size} server(s)`);
-  for (const guild of ready.guilds.cache.values()) await addCommands(guild);
+  await addCommands(ready);
   void loop();
 });
 
