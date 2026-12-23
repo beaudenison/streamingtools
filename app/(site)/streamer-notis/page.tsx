@@ -1,4 +1,6 @@
+import { NotisBackdrop } from "@/components/Bands";
 import Faq from "@/components/Faq";
+import Letters from "@/components/Letters";
 import Steps from "@/components/Steps";
 import BoardSample from "@/components/featured/BoardSample";
 import FeaturedDashboard from "@/components/featured/FeaturedDashboard";
@@ -47,10 +49,13 @@ export default async function StreamerNotisPage({
 
   return (
     <main id="content">
-      <section className="band band-notis band-first">
+      <section className="band band-notis band-first" data-scene="" data-p="">
+        <NotisBackdrop />
         <div className="wrap band-side">
           <div className="band-copy">
-            <h1>{streamerNotis.name}</h1>
+            <h1 data-p="">
+              <Letters text={streamerNotis.name} />
+            </h1>
             <p>
               Show your Discord which of your streamers are live on Twitch and Kick, in one message that
               keeps itself up to date.
@@ -69,7 +74,9 @@ export default async function StreamerNotisPage({
               Free. Signing in shares your Discord name and your list of servers, never your messages.
             </p>
           </div>
-          <BoardSample />
+          <div className="turn" data-p="">
+            <BoardSample />
+          </div>
         </div>
       </section>
       <Steps title="Set up in three steps" items={streamerNotis.steps} />

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Motion from "@/components/Motion";
 import ToolLink from "@/components/ToolLink";
 import { isExternal, tools } from "@/lib/tools";
 
@@ -9,6 +10,7 @@ export default function Header() {
   const path = usePathname();
   return (
     <header className="header">
+      <Motion />
       <div className="wrap header-inner">
         <Link href="/" className="brand">
           <span className="brand-mark" aria-hidden />

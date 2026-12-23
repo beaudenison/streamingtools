@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { ChatBackdrop, ChatPops, ClipBackdrop, NotisBackdrop } from "@/components/Bands";
 import ChatSample from "@/components/ChatSample";
 import BoardSample from "@/components/featured/BoardSample";
+import Letters from "@/components/Letters";
 import Stage from "@/components/Stage";
 import VerticalCut from "@/components/VerticalCut";
 import { jsonLd } from "@/lib/seo";
@@ -33,10 +35,14 @@ export default function HomePage() {
       />
       <Stage />
 
-      <section className="band band-clip">
-        <div className="wrap band-tall">
+      <section className="band band-clip" data-stack="" data-scene="" data-p="">
+        <ClipBackdrop />
+        <div className="cut-scene" data-t="pin">
+          <div className="wrap band-tall">
           <div className="band-copy band-split">
-            <h2>{portraitClip.name}</h2>
+            <h2 data-p="">
+              <Letters text={portraitClip.name} />
+            </h2>
             <div>
               <p>
                 Turn a stream recording into a vertical clip for TikTok, Shorts, and Reels. Your camera
@@ -54,13 +60,18 @@ export default function HomePage() {
             </div>
           </div>
           <VerticalCut />
+          </div>
         </div>
+        <span className="shade" aria-hidden="true" />
       </section>
 
-      <section className="band band-chat">
+      <section className="band band-chat" data-stack="" data-scene="" data-p="">
+        <ChatBackdrop />
         <div className="wrap band-side">
           <div className="band-copy">
-            <h2>{chatGG.name}</h2>
+            <h2 data-p="">
+              <Letters text={chatGG.name} />
+            </h2>
             <p>
               Read, reply to, and moderate Twitch and Kick chat in one feed. One OBS overlay puts chat,
               follows, and subs on stream.
@@ -71,14 +82,21 @@ export default function HomePage() {
               </a>
             </div>
           </div>
-          <ChatSample />
+          <div className="turn" data-p="">
+            <ChatSample />
+          </div>
         </div>
+        <ChatPops />
+        <span className="shade" aria-hidden="true" />
       </section>
 
-      <section className="band band-notis">
+      <section className="band band-notis" data-scene="" data-p="">
+        <NotisBackdrop />
         <div className="wrap band-side">
           <div className="band-copy">
-            <h2>{streamerNotis.name}</h2>
+            <h2 data-p="">
+              <Letters text={streamerNotis.name} />
+            </h2>
             <p>
               A Discord board that shows which of your streamers are live on Twitch and Kick, and keeps
               itself up to date.
@@ -89,7 +107,9 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <BoardSample />
+          <div className="turn" data-p="">
+            <BoardSample />
+          </div>
         </div>
       </section>
     </main>

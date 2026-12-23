@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Letters from "@/components/Letters";
 import ToolLink from "@/components/ToolLink";
 import { tools } from "@/lib/tools";
 
@@ -27,8 +28,8 @@ export default function Footer() {
           </svg>
         </a>
       </div>
-      <p className="wordmark" aria-hidden="true">
-        Streaming Tools
+      <p className="wordmark" data-p="" aria-hidden="true">
+        <Letters text="Streaming Tools" />
       </p>
     </footer>
   );

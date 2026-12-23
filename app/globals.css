@@ -1,9 +1,3 @@
-@property --lean {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
 :root {
   color-scheme: dark;
   --bg: #130f1f;
@@ -132,7 +126,17 @@ a {
   max-width: 760px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .site {
+  overflow-x: clip;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -192,6 +196,7 @@ a {
   height: 16px;
   border-radius: 5px;
   background: var(--accent);
+  rotate: var(--spin, 0deg);
   transition: transform 0.4s cubic-bezier(0.3, 1.8, 0.5, 1);
 }
 
@@ -374,6 +379,8 @@ a {
   height: 100%;
   transform: rotate(var(--turn));
   transform-origin: 0 0;
+  /* The lights follow the pointer, and swing away as you scroll. */
+  rotate: calc(var(--mx, 0) * -16deg + var(--t, 0) * var(--away, 0deg));
   animation: sway 11s ease-in-out infinite alternate;
 }
 
@@ -404,6 +411,7 @@ a {
 }
 
 .lamp-chat {
+  --away: 38deg;
   --at: 12%;
   --turn: -10deg;
   --light: var(--chat-light);
@@ -417,6 +425,7 @@ a {
 }
 
 .lamp-notis {
+  --away: -38deg;
   --at: 88%;
   --turn: 10deg;
   --light: var(--notis);
@@ -433,34 +442,64 @@ a {
 }
 
 .stage-set {
-  --lean: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: end;
   gap: clamp(20px, 4vw, 64px);
   width: min(1240px, 100% - 48px);
   margin: clamp(32px, 4vh, 56px) auto 0;
-  perspective: 1500px;
-  transition: --lean 0.5s ease-out;
+  perspective: 1300px;
 }
 
+/* Each prop leaves its own way: chat to the left, the board to the right, the clip at you. */
 .prop {
+  --x: 0px;
+  --turn: 0deg;
+  --roll: 0deg;
+  --scale: 1;
   min-width: 0;
-  filter: drop-shadow(0 34px 26px rgba(0, 0, 0, 0.5));
+  transform: translate3d(
+      calc(var(--x) + var(--go) * var(--t, 0) + var(--mx, 0) * var(--reach)),
+      calc(var(--t, 0) * var(--rise) + var(--my, 0) * var(--reach)),
+      calc(var(--t, 0) * var(--near))
+    )
+    rotateX(calc(var(--my, 0) * -14deg))
+    rotateY(calc(var(--turn) + var(--mx, 0) * 24deg + var(--t, 0) * var(--spin-out)))
+    rotate(calc(var(--roll) + var(--t, 0) * var(--roll-out)))
+    scale(var(--scale));
 }
 
 .prop-chat {
-  transform: rotateY(calc(17deg + var(--lean) * 16deg)) rotate(-1.5deg);
+  --turn: 17deg;
+  --roll: -1.5deg;
+  --go: -46vw;
+  --rise: -120px;
+  --near: 200px;
+  --spin-out: 50deg;
+  --roll-out: -16deg;
+  --reach: -34px;
 }
 
 .prop-clip {
+  --go: 0vw;
+  --rise: -90px;
+  --near: 620px;
+  --spin-out: 0deg;
+  --roll-out: 0deg;
+  --reach: 46px;
   z-index: 1;
   width: clamp(200px, 21vw, 290px);
-  transform: rotateY(calc(var(--lean) * 22deg));
 }
 
 .prop-notis {
-  transform: rotateY(calc(-17deg + var(--lean) * 16deg)) rotate(1.5deg);
+  --turn: -17deg;
+  --roll: 1.5deg;
+  --go: 46vw;
+  --rise: -220px;
+  --near: 200px;
+  --spin-out: -50deg;
+  --roll-out: 16deg;
+  --reach: -34px;
 }
 
 .prop .chat-sample {
@@ -518,7 +557,7 @@ a {
 .band {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   margin-top: -40px;
   padding-block: clamp(64px, 9vw, 128px) calc(clamp(64px, 9vw, 128px) + 40px);
   border-radius: 40px 40px 0 0;
@@ -581,6 +620,8 @@ a {
   border-radius: 90px 90px 90px 0;
   background: #8259ff;
   opacity: 0.55;
+  translate: 0 calc(var(--p, 0) * 34vh);
+  rotate: calc(var(--p, 0) * 10deg);
 }
 
 .band-chat::before {
@@ -597,6 +638,7 @@ a {
   height: 42%;
   border-radius: 90px 90px 0;
   background: #4319c4;
+  translate: 0 calc(var(--p, 0) * -30vh);
 }
 
 /* The play button from the Streamer Notis icon, cropped */
@@ -609,6 +651,8 @@ a {
   width: 49vw;
   height: 128%;
   background: #f5ae0a;
+  translate: calc(var(--p, 0) * 38vw + var(--mx, 0) * -40px) 0;
+  rotate: calc(var(--p, 0) * 50deg);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
@@ -622,6 +666,7 @@ a {
   aspect-ratio: 1;
   border-radius: 50%;
   background: #ff3b47;
+  translate: calc(var(--mx, 0) * 60px) calc(var(--p, 0) * -60vh + var(--my, 0) * 60px);
   animation: beat 2.4s ease-in-out infinite;
 }
 
@@ -922,7 +967,7 @@ a {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  animation: play 16s linear infinite;
+  transform: translateX(calc(var(--q) * 100%));
 }
 
 .playhead::before {
@@ -943,12 +988,6 @@ a {
   height: 17px;
   background: #fff;
   clip-path: polygon(0 0, 100% 0, 100% 45%, 50% 100%, 0 45%);
-}
-
-@keyframes play {
-  to {
-    transform: translateX(100%);
-  }
 }
 
 .shot {
@@ -1452,19 +1491,367 @@ main:has(> .band:last-child) + .footer {
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
 
+/* Motion. components/Motion.tsx writes the numbers; without it everything sits at rest. */
+
+[data-p] {
+  /* 0 off screen below, 1 settled */
+  --in: clamp(0, (1 - var(--p, 0)) * 1.8, 1);
+}
+
+.is-measuring [data-stack],
+.is-measuring .cut-scene > .wrap {
+  position: relative !important;
+  top: 0 !important;
+}
+
+/* A section stays put and sinks back while the next one slides over it. */
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #07050d;
+  opacity: calc(var(--out, 0) * 0.75);
+  pointer-events: none;
+}
+
+.floaters {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.floater {
+  position: absolute;
+  translate: calc(var(--mx, 0) * var(--d) * -90px)
+    calc(var(--p, 0) * var(--d) * 46vh + var(--my, 0) * var(--d) * -60px);
+  rotate: calc(var(--tilt) + var(--p, 0) * var(--d) * 50deg);
+}
+
+.is-frame {
+  width: calc(clamp(60px, 8vw, 120px) * var(--size));
+  aspect-ratio: 9 / 16;
+  border: 3px solid rgba(47, 224, 196, 0.34);
+  border-radius: 16px;
+  background: linear-gradient(rgba(47, 224, 196, 0.2) 30%, transparent 30%);
+}
+
+.is-live {
+  width: calc(clamp(60px, 8vw, 120px) * var(--size));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ff3b47;
+}
+
+.is-mote {
+  width: calc(5px * var(--size));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.4;
+  translate: calc(var(--mx, 0) * var(--d) * -70px)
+    calc(var(--t, 0) * var(--d) * -90vh + var(--my, 0) * var(--d) * -50px);
+  animation: dust calc(7s + var(--d) * 4s) ease-in-out infinite alternate;
+}
+
+@keyframes dust {
+  to {
+    opacity: 0.1;
+    transform: translate(26px, -70px);
+  }
+}
+
+.floaters:has(.is-pop) {
+  z-index: 2;
+}
+
+.pop {
+  display: block;
+  padding: 10px 18px;
+  border-radius: 20px 20px 20px 4px;
+  background: #fff;
+  box-shadow: 0 14px 30px rgba(16, 0, 70, 0.35);
+  color: #2a1470;
+  font-size: 19px;
+  font-weight: 700;
+  white-space: nowrap;
+  animation: bob 3.4s ease-in-out infinite alternate;
+}
+
+.floater:nth-child(even) .pop {
+  animation-delay: -1.7s;
+}
+
+@keyframes bob {
+  to {
+    transform: translateY(-14px);
+  }
+}
+
+.drift {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  align-content: space-evenly;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.09);
+  font-family: var(--display);
+  font-size: clamp(44px, 8vw, 124px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  white-space: pre;
+}
+
+.drift span {
+  width: max-content;
+  transform: translateX(calc(-60vw + var(--p, 0) * 55vw)) skewX(calc(var(--v, 0) * -16deg));
+}
+
+.drift span:nth-child(even) {
+  transform: translateX(calc(-60vw + var(--p, 0) * -55vw)) skewX(calc(var(--v, 0) * 16deg));
+}
+
+/* Letters */
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.letter {
+  --k: clamp(0, (1 - var(--p, 0)) * 3.2 - var(--i) * 0.07, 1);
+  display: inline-block;
+  translate: 0 calc((1 - var(--k)) * (0.7em + var(--sy) * 1.4em));
+  rotate: calc((1 - var(--k)) * var(--sr) * 70deg);
+  opacity: var(--k);
+}
+
+/* The opening title breaks apart. */
+.stage .letter {
+  translate: calc(var(--t, 0) * var(--sx) * 60vw) calc(var(--t, 0) * (var(--sy) * -90vh - 10vh));
+  rotate: calc(var(--t, 0) * var(--sr) * 300deg);
+  scale: calc(1 + var(--t, 0) * var(--sy) * 2);
+  opacity: 1;
+}
+
+.stage-copy p {
+  translate: 0 calc(var(--t, 0) * 30vh);
+  opacity: calc(1 - var(--t, 0) * 2.6);
+}
+
+.stage .letter,
+.band-first h1 .letter {
+  animation: land 0.8s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
+  animation-delay: calc(var(--i) * 0.028s);
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(-1.6em) rotate(calc(var(--sr) * 60deg));
+  }
+}
+
+/* Lights come on one at a time, then the props rise into them. */
+.lamp::before {
+  animation: switch-on 0.7s steps(1) backwards;
+}
+
+.lamp-clip::before {
+  animation-delay: 0.3s;
+}
+
+.lamp-notis::before {
+  animation-delay: 0.6s;
+}
+
+@keyframes switch-on {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  15%,
+  45% {
+    opacity: 0.35;
+  }
+  60% {
+    opacity: 0.1;
+  }
+}
+
+.stage .prop,
+.stage .plinth,
+.band-first .turn,
+.band-first .cut {
+  animation: rise 0.9s cubic-bezier(0.2, 1.1, 0.3, 1) backwards;
+}
+
+.stage .prop-chat {
+  animation-delay: 0.15s;
+}
+
+.stage .prop-clip {
+  animation-delay: 0.4s;
+}
+
+.stage .prop-notis {
+  animation-delay: 0.65s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 160px;
+  }
+}
+
+/* The sample screens swing round to face you, and lean toward the pointer. */
+.band-side {
+  perspective: 1400px;
+}
+
+.turn {
+  min-width: 0;
+  transform: translateY(calc((1 - var(--in)) * 120px))
+    rotateX(calc((1 - var(--in)) * 42deg + var(--my, 0) * -12deg))
+    rotateY(calc(var(--p, 0) * -34deg + var(--mx, 0) * 16deg))
+    rotate(calc(var(--p, 0) * 5deg));
+}
+
+/* The clip lifts out of the recording and lands beside it. */
+.cut {
+  --k: var(--in);
+  perspective: 1600px;
+}
+
+.cut-source {
+  transform: rotateX(calc((1 - var(--in)) * 40deg + var(--my, 0) * -8deg))
+    rotateY(calc((1 - var(--k)) * 12deg + var(--mx, 0) * 10deg)) scale(calc(0.86 + var(--in) * 0.14));
+}
+
+.cut > .clip {
+  transform: translate3d(calc((1 - var(--k)) * -205%), 0, calc(var(--k) * (1 - var(--k)) * 900px))
+    rotateY(calc((1 - var(--k)) * -75deg + var(--mx, 0) * 26deg)) rotateX(calc(var(--my, 0) * -14deg))
+    rotate(calc(var(--k) * (1 - var(--k)) * 40deg));
+  opacity: calc(var(--k) * 5);
+}
+
+.reveal {
+  perspective: 1300px;
+}
+
+.reveal .shot {
+  transform-origin: 50% 100%;
+  transform: translateY(calc((1 - var(--in)) * 80px)) rotateX(calc((1 - var(--in)) * 58deg))
+    scale(calc(0.72 + var(--in) * 0.28));
+}
+
+.shots figure {
+  translate: 0 calc(var(--p, 0) * var(--fall, 30px));
+  rotate: calc((1 - var(--in)) * var(--fan, -9deg));
+}
+
+.shots figure:nth-child(2) {
+  --fall: 90px;
+  --fan: 0deg;
+}
+
+.shots figure:nth-child(3) {
+  --fall: 150px;
+  --fan: 9deg;
+}
+
+/* Steps light up as the playhead reaches them. */
+.track {
+  --q: clamp(0, (0.85 - var(--p, 0)) * 1.35, 1);
+  perspective: 1200px;
+}
+
+.track li {
+  --lit: clamp(0, (var(--q) * var(--count) - var(--i)) * 2.5, 1);
+  transform-origin: 50% 100%;
+  transform: translateY(calc((1 - var(--lit)) * 60px)) rotateX(calc((1 - var(--lit)) * -48deg));
+  opacity: calc(0.3 + var(--lit) * 0.7);
+}
+
+.faq dl > div {
+  translate: calc((1 - var(--in)) * 180px) 0;
+  opacity: var(--in);
+}
+
+.wordmark .letter {
+  --k: clamp(0, (1 - var(--p, 0)) * 2.6 - var(--i) * 0.05, 1);
+  translate: 0 calc((1 - var(--k)) * 1em);
+  rotate: calc((1 - var(--k)) * var(--sr) * 40deg);
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-stack] {
+    position: sticky;
+    top: min(0px, calc(100vh - var(--h, 9999px)));
+    transform-origin: 50% calc(100% - 50vh);
+    transform: scale(calc(1 - var(--out, 0) * 0.1)) rotate(calc(var(--out, 0) * -1.5deg));
+  }
+
+  main > .band[data-p]:not(.band-first, .band-end) {
+    display: grid;
+    align-content: center;
+    min-height: 100vh;
+  }
+}
+
+/* With room for it, Portrait Clip holds still while you scroll through making the clip. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 981px) and (min-height: 640px) {
+  main > .band-clip[data-stack] {
+    padding-block: 0;
+  }
+
+  .cut-scene {
+    height: 280vh;
+  }
+
+  .cut-scene > .wrap {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding-top: 80px;
+    align-content: center;
+    gap: clamp(20px, 4vh, 56px);
+  }
+
+  .cut-scene .cut {
+    --in: clamp(0, var(--t, 1) * 3.5 + 0.25, 1);
+    --k: clamp(0, var(--t, 1) * 2.2 - 0.6, 1);
+    width: min(100%, (100vh - 420px) * 2.34);
+    margin-inline: auto;
+  }
+}
+
 @media (max-width: 980px) {
   .band-side,
   .band-split {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .band-side > .discord,
-  .band-side > .chat-sample {
+  .band-side > .turn {
     width: 100%;
     max-width: 620px;
   }
 
   /* Shapes stay behind the picture, clear of the text. */
+  .is-pop:nth-child(1),
+  .is-pop:nth-child(4),
+  .is-live:nth-child(1),
+  .is-live:nth-child(2) {
+    display: none;
+  }
+
+  .is-frame {
+    opacity: 0.5;
+  }
+
   .band-chat::before {
     top: 48%;
     width: 80vw;
@@ -1543,11 +1930,17 @@ main:has(> .band:last-child) + .footer {
   }
 
   .prop-chat {
-    transform: translateX(-138px) rotate(-7deg) scale(0.82);
+    --x: -138px;
+    --turn: 0deg;
+    --roll: -7deg;
+    --scale: 0.82;
   }
 
   .prop-notis {
-    transform: translateX(138px) rotate(7deg) scale(0.82);
+    --x: 138px;
+    --turn: 0deg;
+    --roll: 7deg;
+    --scale: 0.82;
   }
 }
 
@@ -1629,7 +2022,8 @@ main:has(> .band:last-child) + .footer {
     transition: none !important;
   }
 
-  .playhead {
+  .playhead,
+  .floaters:has(.is-pop) {
     display: none;
   }
 }

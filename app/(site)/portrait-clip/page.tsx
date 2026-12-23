@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { ClipBackdrop } from "@/components/Bands";
 import Faq from "@/components/Faq";
+import Letters from "@/components/Letters";
 import Steps from "@/components/Steps";
 import VerticalCut from "@/components/VerticalCut";
 import { breadcrumb, faqPage, jsonLd, pageMeta } from "@/lib/seo";
@@ -75,10 +77,13 @@ export default function PortraitClipPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(appJsonLd) }}
       />
-      <section className="band band-clip band-first">
+      <section className="band band-clip band-first" data-scene="" data-p="">
+        <ClipBackdrop />
         <div className="wrap band-tall">
           <div className="band-copy band-split">
-            <h1>{portraitClip.name}</h1>
+            <h1 data-p="">
+              <Letters text={portraitClip.name} />
+            </h1>
             <div>
               <p>
                 Turn your OBS and Streamlabs recordings into vertical clips for TikTok, YouTube Shorts,
@@ -105,18 +110,22 @@ export default function PortraitClipPage() {
       <Steps title="From recording to clip" items={portraitClip.steps} />
 
       <section className="wrap block">
-        <h2>Inside the app</h2>
-        <img
-          className="shot"
-          src="/portrait-clip/editor.webp"
-          alt="The Portrait Clip editor, with the recording on the left and the vertical clip on the right"
-          width={1600}
-          height={900}
-          loading="lazy"
-        />
+        <h2 data-p="">
+          <Letters text="Inside the app" />
+        </h2>
+        <div className="reveal" data-p="">
+          <img
+            className="shot"
+            src="/portrait-clip/editor.webp"
+            alt="The Portrait Clip editor, with the recording on the left and the vertical clip on the right"
+            width={1600}
+            height={900}
+            loading="lazy"
+          />
+        </div>
         <div className="shots">
           {shots.map((shot) => (
-            <figure key={shot.src}>
+            <figure key={shot.src} data-p="">
               <img className="shot" src={shot.src} alt={shot.alt} width={960} height={600} loading="lazy" />
               <figcaption>
                 <h3>{shot.title}</h3>
@@ -129,9 +138,12 @@ export default function PortraitClipPage() {
 
       <Faq items={portraitClip.faqs} />
 
-      <section className="band band-clip band-end">
+      <section className="band band-clip band-end" data-scene="" data-p="">
+        <ClipBackdrop />
         <div className="wrap closer">
-          <h2>Make your first clip</h2>
+          <h2 data-p="">
+            <Letters text="Make your first clip" />
+          </h2>
           <a className="btn" href={storeUrl} target="_blank" rel="noopener noreferrer">
             Get it on Microsoft Store
           </a>
