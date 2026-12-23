@@ -4,7 +4,8 @@ const privacyDescription =
   "How Portrait Clip, Streamer Notis, and this website handle your information.";
 
 export const metadata = pageMeta({
-  title: "Privacy",
+  title: "Privacy: Streaming Tools",
+  ownImage: false,
   description: privacyDescription,
   path: "/privacy",
 });

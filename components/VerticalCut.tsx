@@ -15,7 +15,8 @@ export function ClipFrame() {
 /** A landscape recording and the vertical clip made from it. The clip follows the moving frame. */
 export default function VerticalCut() {
   return (
-    <div className="cut" data-p="">
+    <div className="cut">
+      <img className="glow" src="/portrait-clip/game.webp" alt="" width={1280} height={720} />
       <div className="cut-source" role="img" aria-label="A landscape stream recording with the camera in the corner">
         <img src="/portrait-clip/game.webp" alt="" width={1280} height={720} />
         <span className="cut-frame" />

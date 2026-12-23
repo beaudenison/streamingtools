@@ -8,7 +8,7 @@ export type Tool = {
   blurb: string;
   seoTitle: string;
   description: string;
-  keywords: string[];
+  features: { title: string; text: string }[];
   steps: { title: string; text: string }[];
   faqs: Faq[];
 };
@@ -21,23 +21,11 @@ export const portraitClip: Tool = {
   name: "Portrait Clip",
   href: "/portrait-clip",
   icon: "/icons/portrait-clip.png",
-  blurb: "Turn stream recordings into vertical clips.",
-  seoTitle: "Portrait Clip: vertical clips from OBS recordings",
+  blurb: "Vertical clips from your recordings.",
+  seoTitle: "Portrait Clip: Free Vertical Clip Maker for OBS Recordings",
   description:
-    "Turn OBS and Streamlabs recordings into 9:16 clips for TikTok, YouTube Shorts, and Instagram Reels. Free on the Microsoft Store, with no account and no watermark.",
-  keywords: [
-    "Portrait Clip",
-    "vertical clips",
-    "OBS",
-    "Streamlabs",
-    "YouTube Shorts",
-    "TikTok",
-    "Reels",
-    "facecam",
-    "gameplay crop",
-    "Windows",
-    "Microsoft Store",
-  ],
+    "Turn OBS and Streamlabs recordings into vertical clips for TikTok, Shorts, and Reels, with your facecam on top. Free for Windows, no watermark, no account.",
+  features: [],
   steps: [
     {
       title: "Open a recording",
@@ -57,6 +45,10 @@ export const portraitClip: Tool = {
     },
   ],
   faqs: [
+    {
+      q: "How do I turn an OBS recording into a TikTok?",
+      a: "Open the recording in Portrait Clip, line up the camera box and the gameplay box, trim it, and export. You get a vertical 9:16 video you can upload to TikTok, YouTube Shorts, or Instagram Reels.",
+    },
     {
       q: "Is it really free?",
       a: "Yes. There’s no account, no watermark, and nothing to buy.",
@@ -92,7 +84,7 @@ export const chatGG: Tool = {
   seoTitle: "ChatGG",
   description:
     "Read, reply to, and moderate Twitch and Kick chat together, then show it on stream with one OBS overlay that includes follows, subs, and raids.",
-  keywords: [],
+  features: [],
   steps: [],
   faqs: [],
 };
@@ -102,15 +94,34 @@ export const streamerNotis: Tool = {
   href: "/streamer-notis",
   icon: "/icons/streamer-notis.svg",
   blurb: "A Discord board that shows who’s live.",
-  seoTitle: "Streamer Notis: a live board for your Discord",
+  seoTitle: "Streamer Notis: Discord Bot for Twitch and Kick Live Alerts",
   description:
-    "Show your Discord which of your streamers are live on Twitch and Kick, in one message that keeps itself up to date.",
-  keywords: [
-    "Discord live notifications",
-    "Discord bot",
-    "Twitch live alert Discord",
-    "Kick live alert Discord",
-    "stream notifications",
+    "A free Discord bot that shows who’s live on Twitch and Kick, in one message that updates itself. Pick your streamers, pick a channel, and you’re done.",
+  features: [
+    {
+      title: "One message, always current",
+      text: "The board edits itself as people go live, change games, or log off. Your channel stays clean.",
+    },
+    {
+      title: "Twitch and Kick together",
+      text: "Someone streaming on both gets one spot, with a button for each.",
+    },
+    {
+      title: "Your main streamers on top",
+      text: "Pin them and they get the big pictures first, up to five at a time. Everyone else who’s live is listed below.",
+    },
+    {
+      title: "Pings that clean up",
+      text: "Pick a role to ping when someone goes live. The ping is removed when the stream ends.",
+    },
+    {
+      title: "Matches your server",
+      text: "Choose the title, the stripe color, and whether to list who’s offline.",
+    },
+    {
+      title: "Set up in your browser",
+      text: "Add people, reorder them, and see a preview before anything reaches Discord.",
+    },
   ],
   steps: [
     { title: "Sign in with Discord", text: "Pick a server you manage and add the bot." },
@@ -121,6 +132,10 @@ export const streamerNotis: Tool = {
     },
   ],
   faqs: [
+    {
+      q: "Is Streamer Notis free?",
+      a: "Yes. Adding the bot and running a board costs nothing.",
+    },
     {
       q: "Will it fill my channel with messages?",
       a: "No. It’s one message that updates itself. If you turn on pings, the bot sends a short one when a stream starts and removes it when the stream ends.",
@@ -143,6 +158,25 @@ export const streamerNotis: Tool = {
     },
   ],
 };
+
+export const homeFaqs: Faq[] = [
+  {
+    q: "Are these tools really free?",
+    a: "Yes. Portrait Clip, ChatGG, and Streamer Notis are all free to use.",
+  },
+  {
+    q: "Do they work with Kick?",
+    a: "Yes. ChatGG and Streamer Notis cover Twitch and Kick together. Portrait Clip works with any recording, wherever you stream.",
+  },
+  {
+    q: "Do I need an account?",
+    a: "Not for Portrait Clip. Streamer Notis uses your Discord sign-in, so it knows which servers you can manage.",
+  },
+  {
+    q: "Do I have to use OBS?",
+    a: "No. Portrait Clip opens MP4, MOV, MKV, WEBM, and AVI files from any recorder, including Streamlabs. Streamer Notis runs in Discord.",
+  },
+];
 
 export const tools: Tool[] = [portraitClip, chatGG, streamerNotis];
 

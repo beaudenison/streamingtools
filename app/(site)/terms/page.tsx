@@ -2,7 +2,8 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Terms",
+  title: "Terms: Streaming Tools",
+  ownImage: false,
   description: "The terms for using Streaming Tools, Portrait Clip, and Streamer Notis.",
   path: "/terms",
 });

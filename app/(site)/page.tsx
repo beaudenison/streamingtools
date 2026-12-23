@@ -1,52 +1,61 @@
 import Link from "next/link";
-import { ChatBackdrop, ChatPops, ClipBackdrop, NotisBackdrop } from "@/components/Bands";
 import ChatSample from "@/components/ChatSample";
-import BoardSample from "@/components/featured/BoardSample";
-import Letters from "@/components/Letters";
-import Stage from "@/components/Stage";
+import Faq from "@/components/Faq";
+import Hero from "@/components/Hero";
+import Points from "@/components/Points";
+import ToolLabel from "@/components/ToolLabel";
 import VerticalCut from "@/components/VerticalCut";
-import { jsonLd } from "@/lib/seo";
+import BoardSample from "@/components/featured/BoardSample";
+import { faqPage, jsonLd, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { chatGG, chatggUrl, isExternal, portraitClip, storeUrl, streamerNotis, tools } from "@/lib/tools";
+import {
+  chatGG,
+  chatggUrl,
+  homeFaqs,
+  isExternal,
+  portraitClip,
+  storeUrl,
+  streamerNotis,
+  tools,
+} from "@/lib/tools";
 
-export const metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata = pageMeta({ title: site.title, description: site.description, path: "/", ownImage: false });
 
-const listJsonLd = {
+const homeJsonLd = {
   "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: "Streaming tools",
-  itemListElement: tools.map((tool, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    name: tool.name,
-    url: isExternal(tool.href) ? tool.href : `${site.url}${tool.href}`,
-    description: tool.description,
-  })),
+  "@graph": [
+    {
+      "@type": "ItemList",
+      name: "Free streaming tools",
+      itemListElement: tools.map((tool, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: tool.name,
+        url: isExternal(tool.href) ? tool.href : `${site.url}${tool.href}`,
+        description: tool.description,
+      })),
+    },
+    faqPage(homeFaqs),
+  ],
 };
 
 export default function HomePage() {
   return (
     <main id="content">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(listJsonLd) }}
-      />
-      <Stage />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(homeJsonLd) }} />
+      <Hero />
 
-      <section className="band band-clip" data-stack="" data-scene="" data-p="">
-        <ClipBackdrop />
-        <div className="cut-scene" data-t="pin">
-          <div className="wrap band-tall">
-          <div className="band-copy band-split">
-            <h2 data-p="">
-              <Letters text={portraitClip.name} />
-            </h2>
+      <section className="cut-scene" data-scroll="pinned">
+        <div className="wrap cut-hold">
+          <div className="split">
             <div>
+              <ToolLabel tool={portraitClip} />
+              <h2>Get clips out of your recordings</h2>
+            </div>
+            <div className="copy">
               <p>
-                Turn a stream recording into a vertical clip for TikTok, Shorts, and Reels. Your camera
-                goes on top, the gameplay goes below.
+                Your camera goes on top, the gameplay goes underneath, and it’s ready for TikTok, Shorts, and
+                Reels. Free for Windows, with no account and no watermark.
               </p>
               <div className="actions">
                 <a className="btn" href={storeUrl} target="_blank" rel="noopener noreferrer">
@@ -56,62 +65,59 @@ export default function HomePage() {
                   See how it works
                 </Link>
               </div>
-              <p className="fine">Free for Windows. No account, no watermark.</p>
             </div>
           </div>
           <VerticalCut />
-          </div>
         </div>
-        <span className="shade" aria-hidden="true" />
       </section>
 
-      <section className="band band-chat" data-stack="" data-scene="" data-p="">
-        <ChatBackdrop />
-        <div className="wrap band-side">
-          <div className="band-copy">
-            <h2 data-p="">
-              <Letters text={chatGG.name} />
-            </h2>
-            <p>
-              Read, reply to, and moderate Twitch and Kick chat in one feed. One OBS overlay puts chat,
-              follows, and subs on stream.
-            </p>
-            <div className="actions">
-              <a className="btn" href={chatggUrl} target="_blank" rel="noopener noreferrer">
-                Open ChatGG
-              </a>
-            </div>
-          </div>
-          <div className="turn" data-p="">
-            <ChatSample />
+      <section className="wrap block side">
+        <div className="copy">
+          <ToolLabel tool={chatGG} />
+          <h2>One window for Twitch and Kick chat</h2>
+          <p>
+            Read, reply, and moderate on both at once with ChatGG, from your PC or your phone. Add one browser
+            source in OBS and it all shows up on stream too.
+          </p>
+          <Points items={["Both chats in one feed", "Reply and moderate from the same place", "Follows, subs, and raids on your overlay"]} />
+          <div className="actions">
+            <a className="btn" href={chatggUrl} target="_blank" rel="noopener noreferrer">
+              Open ChatGG
+            </a>
           </div>
         </div>
-        <ChatPops />
-        <span className="shade" aria-hidden="true" />
+        <div className="lit lit-chat">
+          <ChatSample />
+        </div>
       </section>
 
-      <section className="band band-notis" data-scene="" data-p="">
-        <NotisBackdrop />
-        <div className="wrap band-side">
-          <div className="band-copy">
-            <h2 data-p="">
-              <Letters text={streamerNotis.name} />
-            </h2>
-            <p>
-              A Discord board that shows which of your streamers are live on Twitch and Kick, and keeps
-              itself up to date.
-            </p>
-            <div className="actions">
-              <Link className="btn" href={streamerNotis.href}>
-                Set up a board
-              </Link>
-            </div>
-          </div>
-          <div className="turn" data-p="">
-            <BoardSample />
+      <section className="wrap block side side-flip">
+        <div className="copy">
+          <ToolLabel tool={streamerNotis} />
+          <h2>Your Discord always knows who’s live</h2>
+          <p>
+            Streamer Notis keeps one message in your server with everyone who’s streaming right now. It updates
+            itself, so nobody has to drop links.
+          </p>
+          <Points
+            items={[
+              "Watches Twitch and Kick",
+              "Pin your main streamers to the top",
+              "Can ping a role when someone goes live",
+            ]}
+          />
+          <div className="actions">
+            <Link className="btn" href={streamerNotis.href}>
+              Set up Streamer Notis
+            </Link>
           </div>
         </div>
+        <div className="lit lit-notis">
+          <BoardSample />
+        </div>
       </section>
+
+      <Faq items={homeFaqs} />
     </main>
   );
 }

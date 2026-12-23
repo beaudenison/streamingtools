@@ -1,0 +1,54 @@
+<!doctype html>
+<meta charset="utf-8" />
+<!-- Source for the share pictures. Open with #home, #clip or #notis at 1200x630 and save as JPEG to
+     app/opengraph-image.jpg and app/(site)/<page>/opengraph-image.jpg. -->
+<style>
+  @font-face { font-family: Archivo; src: url(../../app/fonts/archivo.woff2); font-weight: 100 900; font-stretch: 62% 125%; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: #0b0c0f; color: #f4f5f7; font-family: Archivo; }
+  section { display: none; position: absolute; inset: 0; isolation: isolate; }
+  section:target { display: block; }
+  .copy { position: absolute; left: 64px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 58px 0 54px; }
+  h1 { font-size: 80px; line-height: 0.99; font-weight: 780; font-stretch: 114%; letter-spacing: -0.03em; }
+  .by { display: flex; align-items: center; gap: 16px; font-size: 30px; font-weight: 650; }
+  .by img { width: 52px; height: 52px; border-radius: 24%; }
+  .by img[src*="portrait"] { box-shadow: 0 0 0 2px #4a505c; }
+  .pic { position: absolute; border-radius: 20px; overflow: hidden; }
+  .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .glow { position: absolute; z-index: -1; filter: blur(75px) saturate(2); opacity: 0.7; object-fit: cover; }
+  .cam { position: absolute; }
+  .phone { display: grid; grid-template-rows: 31.6% 1fr; box-shadow: 0 24px 60px #000c; }
+  .phone .g { object-position: 55% 50%; }
+  .chat { position: absolute; display: grid; gap: 9px; padding: 20px 22px; border-radius: 18px; background: #100e17; font-size: 22px; box-shadow: 0 24px 60px #000c; border: 1px solid #2b2540; }
+  .board { position: absolute; padding: 26px; border-radius: 22px; background: #313338; font-size: 23px; line-height: 1.35; box-shadow: 0 24px 60px #000a; }
+  .board .in { margin-top: 18px; padding: 20px 22px; border-left: 6px solid #ffc933; border-radius: 10px; background: #232428; }
+  .board .in > img { width: 100%; height: 232px; object-fit: cover; border-radius: 8px; margin: 12px 0; display: block; }
+  .dim { color: #b5bac1; font-size: 20px; }
+  .w { display: inline-block; padding: 9px 16px; border-radius: 7px; background: #4e5058; font-size: 20px; margin-right: 8px; }
+</style>
+<section id="home">
+  <img class="glow" src="../../public/portrait-clip/game.webp" style="left: 560px; top: 90px; width: 700px; height: 430px" />
+  <div class="pic" style="left: 640px; top: 74px; width: 700px; height: 394px"><img src="../../public/portrait-clip/game.webp" /></div>
+  <div class="pic phone" style="left: 938px; top: 176px; width: 214px; height: 380px"><img src="../../public/portrait-clip/face.webp" /><img class="g" src="../../public/portrait-clip/game.webp" /></div>
+  <div class="chat" style="left: 596px; top: 372px; width: 316px">
+    <span><b style="color: #a5dc4a">cozy_gamer</b> no way</span>
+    <span><b style="color: #ff8a5c">ChatGoblin</b> clip it!!</span>
+    <span><b style="color: #35d6c4">speedrunSam</b> so clean</span>
+    <span><b style="color: #ff7ab8">PixelPanda</b> one more</span>
+  </div>
+  <div class="copy"><h1>Free tools<br />for Twitch<br />and Kick<br />streamers</h1><div class="by"><img src="../../app/icon.svg" />Streaming Tools</div></div>
+</section>
+<section id="clip">
+  <img class="glow" src="../../public/portrait-clip/game.webp" style="left: 600px; top: 60px; width: 620px; height: 500px" />
+  <div class="pic" style="left: 660px; top: 126px; width: 672px; height: 378px; filter: brightness(0.6)"><img src="../../public/portrait-clip/game.webp" /><img class="cam" src="../../public/portrait-clip/face.webp" style="left: 0; top: 0; width: 215px; height: 121px" /></div>
+  <div class="pic phone" style="left: 806px; top: 40px; width: 309px; height: 550px; box-shadow: 0 0 0 5px #ff5a6a, 0 24px 60px #000c"><img src="../../public/portrait-clip/face.webp" /><img class="g" src="../../public/portrait-clip/game.webp" /></div>
+  <div class="copy"><h1 style="font-size: 78px">Turn stream<br />recordings<br />into vertical<br />clips</h1><div class="by"><img src="../../public/icons/portrait-clip.png" />Portrait Clip, free for Windows</div></div>
+</section>
+<section id="notis">
+  <div class="glow" style="left: 640px; top: 90px; width: 540px; height: 450px; background: linear-gradient(200deg, #ffc933, #ff5a6a 55%, #5865f2); opacity: 0.45"></div>
+  <div class="board" style="left: 664px; top: 46px; width: 478px">
+    <div style="display: flex; align-items: center; gap: 14px; font-weight: 700"><img src="../../public/icons/streamer-notis.svg" style="width: 48px; border-radius: 50%" />Streamer Notis</div>
+    <div class="in"><b style="font-size: 27px">⭐ Our streamers</b><p class="dim" style="margin-bottom: 12px">2 live now</p><b>🔴 Nova</b><p class="dim">Ranked until we hit Diamond</p><img src="../../public/portrait-clip/game.webp" style="height: 190px" /><span class="w">Watch on Twitch</span><span class="w">Watch on Kick</span></div>
+  </div>
+  <div class="copy"><h1>Show your<br />Discord<br />who’s live</h1><div class="by"><img src="../../public/icons/streamer-notis.svg" />Streamer Notis, a free bot</div></div>
+</section>

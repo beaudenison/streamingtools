@@ -1,39 +1,23 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 
-const updated = new Date("2026-12-22");
+// Change a date only when the page's content really changes. Search engines stop trusting it otherwise.
+const pages: { path: string; updated: string; images?: string[] }[] = [
+  { path: "", updated: "2026-12-23", images: ["/opengraph-image.jpg"] },
+  {
+    path: "/portrait-clip",
+    updated: "2026-12-23",
+    images: ["/portrait-clip/editor.webp", "/portrait-clip/zoom.webp", "/portrait-clip/timeline.webp"],
+  },
+  { path: "/streamer-notis", updated: "2026-12-23" },
+  { path: "/privacy", updated: "2026-12-23" },
+  { path: "/terms", updated: "2026-12-22" },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: site.url,
-      lastModified: updated,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${site.url}/portrait-clip`,
-      lastModified: updated,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${site.url}/streamer-notis`,
-      lastModified: updated,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${site.url}/privacy`,
-      lastModified: updated,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${site.url}/terms`,
-      lastModified: updated,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-  ];
+  return pages.map(({ path, updated, images }) => ({
+    url: `${site.url}${path}`,
+    lastModified: updated,
+    images: images?.map((image) => `${site.url}${image}`),
+  }));
 }

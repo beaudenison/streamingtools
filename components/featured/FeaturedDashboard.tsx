@@ -30,7 +30,7 @@ const refreshMs = 15_000;
 function SignOut() {
   return (
     <form action="/api/featured/sign-out" method="post">
-      <button className="btn btn-quiet" type="submit">
+      <button className="chip" type="submit">
         Sign out
       </button>
     </form>
@@ -327,6 +327,7 @@ export default function FeaturedDashboard() {
           </section>
           </div>
 
+          {dirty || saving || note ? (
           <div className="fs-save">
             <button className="btn" type="button" disabled={!dirty || saving} onClick={save}>
               {saving ? "Saving…" : "Save"}
@@ -347,6 +348,7 @@ export default function FeaturedDashboard() {
               {note || (dirty ? "You have unsaved changes." : "")}
             </span>
           </div>
+          ) : null}
         </>
       ) : null}
     </div>

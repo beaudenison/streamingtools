@@ -1,22 +1,14 @@
-import Letters from "@/components/Letters";
+import type { CSSProperties } from "react";
 
-/** Steps laid out as pieces on an editing timeline, with a playhead that follows the scroll. */
-export default function Steps({
-  title,
-  items,
-}: {
-  title: string;
-  items: { title: string; text: string }[];
-}) {
+/** Steps as pieces on an editing timeline. The playhead follows the scroll. */
+export default function Steps({ title, items }: { title: string; items: { title: string; text: string }[] }) {
   return (
     <section className="wrap block">
-      <h2 data-p="">
-        <Letters text={title} />
-      </h2>
-      <div className="track" data-p="" style={{ "--count": items.length } as React.CSSProperties}>
+      <h2>{title}</h2>
+      <div className="track" data-scroll="enter" style={{ "--count": items.length } as CSSProperties}>
         <ol>
-          {items.map((step, index) => (
-            <li key={step.title} style={{ "--i": index } as React.CSSProperties}>
+          {items.map((step) => (
+            <li key={step.title}>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
             </li>

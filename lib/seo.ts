@@ -3,29 +3,40 @@ import { site } from "@/lib/site";
 
 export type Faq = { q: string; a: string };
 
+/** The site-wide share picture, for pages without their own. Next.js serves it from app/opengraph-image.jpg. */
+const siteImage = {
+  url: "/opengraph-image.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Free tools for Twitch and Kick streamers",
+};
+
 export function pageMeta({
   title,
   description,
   path,
-  keywords,
+  ownImage = true,
 }: {
   title: string;
   description: string;
   path: string;
-  keywords?: string[];
+  /** False when the page has no opengraph-image file next to it. */
+  ownImage?: boolean;
 }): Metadata {
-  const url = path === "/" ? site.url : `${site.url}${path}`;
+  const images = ownImage ? {} : { images: [siteImage] };
   return {
-    title,
+    title: { absolute: title },
     description,
-    keywords,
     alternates: { canonical: path },
     openGraph: {
       type: "website",
-      url,
+      locale: "en_US",
+      url: path,
       siteName: site.name,
       title,
       description,
+      ...images,
     },
     twitter: {
       card: "summary_large_image",
@@ -33,6 +44,7 @@ export function pageMeta({
       creator: site.twitter,
       title,
       description,
+      ...images,
     },
   };
 }

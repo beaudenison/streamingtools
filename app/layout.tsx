@@ -5,22 +5,25 @@ import { site } from "@/lib/site";
 import "./globals.css";
 
 // Fonts ship with the site. Downloading them from Google during a build made builds fail at random.
-const sans = localFont({
+const overlay = localFont({
   src: "./fonts/space-grotesk.woff2",
   weight: "300 700",
   variable: "--font-sans",
   display: "swap",
+  // Only the older OBS overlays still use this one.
+  preload: false,
 });
 
-const display = localFont({
-  src: "./fonts/unbounded.woff2",
-  weight: "200 900",
-  variable: "--font-display",
+const archivo = localFont({
+  src: "./fonts/archivo.woff2",
+  weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+  variable: "--font-archivo",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#130f1f",
+  themeColor: "#0b0c0f",
   colorScheme: "dark",
 };
 
@@ -35,20 +38,6 @@ export const metadata: Metadata = {
   authors: [{ name: site.author, url: "https://x.com/beaudenison" }],
   creator: site.author,
   publisher: site.name,
-  keywords: [
-    "streaming tools",
-    "OBS",
-    "Streamlabs",
-    "Twitch",
-    "Kick",
-    "Discord",
-    "vertical clips",
-    "stream chat",
-    "live notifications",
-    "YouTube Shorts",
-    "TikTok",
-    "Reels",
-  ],
   robots: {
     index: true,
     follow: true,
@@ -85,6 +74,7 @@ const websiteJsonLd = {
       "@type": "WebSite",
       "@id": `${site.url}/#website`,
       name: site.name,
+      alternateName: ["streamingtools.xyz", "StreamingTools"],
       url: site.url,
       description: site.description,
       inLanguage: "en",
@@ -109,7 +99,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${sans.variable} ${display.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${overlay.variable}`}>
       <body>
         <script
           type="application/ld+json"

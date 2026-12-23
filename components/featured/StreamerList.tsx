@@ -190,7 +190,7 @@ export default function StreamerList({
             />
           </label>
           <div className="actions">
-            <button className="btn" type="submit" disabled={busy}>
+            <button className="btn btn-quiet" type="submit" disabled={busy}>
               {busy ? "Checking…" : editing ? "Update streamer" : "Add streamer"}
             </button>
             {editing ? (
