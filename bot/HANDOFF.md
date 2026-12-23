@@ -5,7 +5,7 @@ Branch `featured-streamers`. Not merged, not deployed. Merging to `main` deploys
 ## What it is
 
 One Discord message (Components V2) that shows which featured streamers are live on Twitch and Kick.
-It is managed at `/streamer-notis` on the site. The bot runs on Beau's Raspberry Pi.
+It is managed at `/streamer-notis` on the site. The bot runs on Beau's OVH server.
 
 - `lib/featured/board.ts`: types, validation and ordering, shared by site and bot. Keep it import-free.
 - `lib/featured/*`, `app/api/featured/*`: Discord sign-in, permission checks, board storage, bot endpoints
@@ -15,7 +15,7 @@ It is managed at `/streamer-notis` on the site. The bot runs on Beau's Raspberry
 
 ## Decisions
 
-- The Pi never gets the database URL. It uses `/api/featured/bot/config` (every 30s, served from
+- The bot's server never gets the database URL. It uses `/api/featured/bot/config` (every 30s, served from
   cache so the database can sleep) and `/api/featured/bot/report` (only on changes), with one key.
 - Pinned streamers first, then most recently live. Five large cards, the rest as lines.
 - Offline needs three failed checks in a row. Pings only for streams under 15 minutes old.
@@ -26,7 +26,7 @@ It is managed at `/streamer-notis` on the site. The bot runs on Beau's Raspberry
 `cd bot && npm ci && npm run check && npm test` (10 tests). The site API ran against local Postgres
 and the dashboard ran in a browser, both with stand-in Discord, Twitch and Kick answers.
 
-Not tested: the real Discord, Twitch and Kick APIs, `install.sh`, and the Pi.
+Not tested: the real Discord, Twitch and Kick APIs, `install.sh`, and the server.
 Check first that a Kick app token can read `GET /public/v1/channels?slug=`.
 
 ## To do
@@ -38,7 +38,10 @@ Check first that a Kick app token can read `GET /public/v1/channels?slug=`.
    `https://www.streamingtools.xyz/api/featured/auth/callback`.
 4. Beau adds to Vercel (Production): `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `FEATURED_BOT_KEY`,
    `FEATURED_ALLOWED_DISCORD_IDS`.
-5. Merge when Beau says so, then on the Pi: clone, `bot/install.sh`, fill in `bot/.env`, run it again.
+5. Merge when Beau says so, then on the server: clone, `bot/install.sh`, fill in `bot/.env`, run it again.
 6. Try it in a private channel with a real stream.
 
 Secrets go straight into Vercel and `bot/.env`, never into chat or git. This repo is public.
+
+Update, December 2026: this is merged and live, and the bot runs on the OVH server as the systemd
+service `streamer-notis`. Still to test with a real server: Discord sign-in, adding the bot, and posting a board.

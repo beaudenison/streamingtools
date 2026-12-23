@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 
-const updated = new Date("2026-10-08");
+const updated = new Date("2026-12-22");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -18,20 +18,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${site.url}/chat`,
-      lastModified: updated,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${site.url}/alerts`,
-      lastModified: updated,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
       url: `${site.url}/privacy`,
-      lastModified: new Date("2026-11-11"),
+      lastModified: updated,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${site.url}/terms`,
+      lastModified: updated,
       changeFrequency: "yearly",
       priority: 0.3,
     },

@@ -1,35 +1,30 @@
 import type { Faq } from "@/lib/seo";
 
-export type ToolKind = "download" | "web";
-
 export type Tool = {
   name: string;
-  slug: string;
+  /** A path on this site, or a full address for a tool that lives elsewhere. */
+  href: string;
+  icon: string;
   blurb: string;
   seoTitle: string;
   description: string;
   keywords: string[];
+  steps: { title: string; text: string }[];
   faqs: Faq[];
-  icon: string;
-  kind: ToolKind;
-  cta: string;
-  href: string;
-  version?: string;
-  platform?: string;
-  steps?: string[];
-  notes?: string[];
-  download?: string;
 };
+
+export const storeUrl = "https://apps.microsoft.com/detail/9NKKV0ZWGV09";
+export const installerUrl = "https://github.com/beaudenison/portrait-clip/releases/latest";
+export const chatggUrl = "https://chatgg.app";
 
 export const portraitClip: Tool = {
   name: "Portrait Clip",
-  slug: "portrait-clip",
-  version: "1.0.2",
-  platform: "Windows",
-  blurb: "Vertical shorts from an OBS or Streamlabs recording.",
-  seoTitle: "Portrait Clip for OBS and Streamlabs",
+  href: "/portrait-clip",
+  icon: "/icons/portrait-clip.png",
+  blurb: "Turn stream recordings into vertical clips.",
+  seoTitle: "Portrait Clip: vertical clips from OBS recordings",
   description:
-    "Turn a landscape OBS or Streamlabs recording into a vertical short. Facecam on top, gameplay below. Free for Windows, with no account and no watermark.",
+    "Turn OBS and Streamlabs recordings into 9:16 clips for TikTok, YouTube Shorts, and Instagram Reels. Free on the Microsoft Store, with no account and no watermark.",
   keywords: [
     "Portrait Clip",
     "vertical clips",
@@ -41,128 +36,116 @@ export const portraitClip: Tool = {
     "facecam",
     "gameplay crop",
     "Windows",
-  ],
-  download:
-    "https://github.com/beaudenison/portrait-clip/releases/download/v1.0.2/Portrait.Clip_1.0.2_x64-setup.exe",
-  href: "https://github.com/beaudenison/portrait-clip/releases/download/v1.0.2/Portrait.Clip_1.0.2_x64-setup.exe",
-  icon: "/icons/portrait-clip.png",
-  kind: "download",
-  cta: "Download",
-  notes: [
-    "Compile uses NVIDIA, AMD, or Intel only when that encoder opens. Other PCs get software H.264.",
-    "Run this setup to replace 1.0.1. Your clips, layouts, and settings stay.",
+    "Microsoft Store",
   ],
   steps: [
-    "Import an MP4, MOV, MKV, WEBM, or AVI from OBS or Streamlabs.",
-    "Frame the camera and the gameplay. Locked boxes zoom instead of stretching.",
-    "Drag the timeline to the moment you want, then split or trim.",
-    "Compile locally at 720p or 1080p, 30 or 60 fps. You get a video only.",
+    {
+      title: "Open a recording",
+      text: "Import an MP4, MOV, MKV, WEBM, or AVI you already have.",
+    },
+    {
+      title: "Frame it",
+      text: "Your camera starts on top with the gameplay below. Drag either box to move or zoom.",
+    },
+    {
+      title: "Trim it",
+      text: "Scrub to the moment, split, and delete what you don’t need.",
+    },
+    {
+      title: "Save the clip",
+      text: "Export at 720p or 1080p, 30 or 60 fps. It’s ready to post.",
+    },
   ],
   faqs: [
     {
-      q: "Which recordings does Portrait Clip open?",
-      a: "MP4, MOV, MKV, WEBM, and AVI. A landscape recording from OBS or Streamlabs is the usual source. A desktop recording works too.",
+      q: "Is it really free?",
+      a: "Yes. There’s no account, no watermark, and nothing to buy.",
     },
     {
-      q: "How is a vertical short framed?",
-      a: "A new clip puts the facecam in a 16:9 bar across the top of a 9:16 frame. Gameplay fills the rest. Resizing zooms instead of stretching. You can also export square or landscape.",
+      q: "Does it upload my videos?",
+      a: "No. Everything happens on your PC, and the finished clip saves to a folder you choose.",
     },
     {
-      q: "Does the app upload my video?",
-      a: "No. Portrait Clip has no account. Compile runs on your Windows PC and writes an MP4 to a folder you choose.",
+      q: "Which PCs does it run on?",
+      a: "Windows 10 (version 2004 or newer) and Windows 11. It uses your graphics card to export when it can, and works without one too.",
+    },
+    {
+      q: "Can I make square or landscape clips?",
+      a: "Yes. Vertical is the default, and you can switch the shape in the editor. You can also save your own layouts.",
+    },
+    {
+      q: "Can I join clips together?",
+      a: "Yes. Stitch finished clips into a montage with a cut, fade, swipe, or squeeze between them.",
+    },
+    {
+      q: "Can I install it without the Microsoft Store?",
+      a: "Yes. There’s also a normal installer on GitHub. Windows may warn that it’s unsigned: choose More info, then Run anyway.",
     },
   ],
 };
 
-export const chatOverlay: Tool = {
-  name: "Chat Overlay",
-  slug: "chat",
-  blurb: "Twitch and Kick chat for an OBS or Streamlabs browser source.",
-  seoTitle: "Twitch and Kick chat overlay for OBS",
+export const chatGG: Tool = {
+  name: "ChatGG",
+  href: chatggUrl,
+  icon: "/icons/chatgg.svg",
+  blurb: "Twitch and Kick chat in one feed.",
+  seoTitle: "ChatGG",
   description:
-    "Free Twitch and Kick chat overlay for OBS and Streamlabs. Style messages, badges, and filters, then paste the URL into a browser source. Sign in only if you want that look saved.",
-  keywords: [
-    "Twitch chat overlay",
-    "Kick chat overlay",
-    "OBS browser source",
-    "Streamlabs",
-    "chat overlay",
-    "Twitch",
-    "Kick",
-  ],
-  href: "/chat",
-  icon: "/icons/chat-overlay.svg",
-  kind: "web",
-  cta: "Open",
-  platform: "OBS",
-  steps: [
-    "Enter a Twitch channel, a Kick channel, or both.",
-    "Pick a look and tweak type, badges, and filters.",
-    "Copy the overlay URL.",
-    "In OBS or Streamlabs, add a Browser Source at 400×700 and paste the URL.",
-  ],
-  faqs: [
-    {
-      q: "Which chats can the overlay show?",
-      a: "Public Twitch and Kick channels. You can show one platform or both in the same overlay.",
-    },
-    {
-      q: "How do I add it to OBS or Streamlabs?",
-      a: "Enter the channel, pick a look, and copy the overlay URL. Add a Browser Source at 400×700 and paste that URL.",
-    },
-    {
-      q: "Do I need a Twitch or Kick account?",
-      a: "No. The overlay reads public chat. Sign in if you want the look saved, so the OBS link stays the same when you change it.",
-    },
-    {
-      q: "Will I have to copy a new link every time I change the look?",
-      a: "Sign in with Twitch or Kick and the overlay link stays the same. The look is saved on your account. Without a sign-in, the look stays in the link you copy.",
-    },
-  ],
+    "Read, reply to, and moderate Twitch and Kick chat together, then show it on stream with one OBS overlay that includes follows, subs, and raids.",
+  keywords: [],
+  steps: [],
+  faqs: [],
 };
 
-export const alerts: Tool = {
-  name: "Alerts",
-  slug: "alerts",
-  blurb: "Follow, sub, raid, cheer, and KICKs alerts for OBS.",
-  seoTitle: "Twitch and Kick alerts for OBS",
+export const streamerNotis: Tool = {
+  name: "Streamer Notis",
+  href: "/streamer-notis",
+  icon: "/icons/streamer-notis.svg",
+  blurb: "A Discord board that shows who’s live.",
+  seoTitle: "Streamer Notis: a live board for your Discord",
   description:
-    "Free Twitch and Kick alerts for OBS and Streamlabs. Follows, subs, gifted subs, raids, cheers, and KICKs in one browser source. Sign in with Twitch or Kick.",
+    "Show your Discord which of your streamers are live on Twitch and Kick, in one message that keeps itself up to date.",
   keywords: [
-    "Twitch alerts",
-    "Kick alerts",
-    "OBS browser source",
-    "Streamlabs",
-    "follower alert",
-    "sub alert",
-    "raid alert",
-    "KICKs alert",
+    "Discord live notifications",
+    "Discord bot",
+    "Twitch live alert Discord",
+    "Kick live alert Discord",
+    "stream notifications",
   ],
-  href: "/alerts",
-  icon: "/icons/alerts.svg",
-  kind: "web",
-  cta: "Open",
-  platform: "OBS",
   steps: [
-    "Sign in with Twitch, Kick, or both.",
-    "Choose which alerts show, and set the type.",
-    "Copy the overlay URL. It stays the same when you change the look.",
-    "In OBS or Streamlabs, add a Browser Source at 1920×1080, paste the URL, and turn on Control audio via OBS.",
+    { title: "Sign in with Discord", text: "Pick a server you manage and add the bot." },
+    { title: "Add your streamers", text: "Use their Twitch name, their Kick name, or both." },
+    {
+      title: "Choose a channel",
+      text: "Save, and the board shows up in Discord within a minute or two.",
+    },
   ],
   faqs: [
     {
-      q: "Which alerts can this show?",
-      a: "Twitch follows, new subs, resubs, gifted subs, incoming raids, and cheers. Kick follows, new subs, renewals, gifted subs, and KICKs. Tips are not included.",
+      q: "Will it fill my channel with messages?",
+      a: "No. It’s one message that updates itself. If you turn on pings, the bot sends a short one when a stream starts and removes it when the stream ends.",
     },
     {
-      q: "Do I need a Twitch or Kick account?",
-      a: "Sign in with Twitch, Kick, or both. Streaming Tools does not ask for a password. The sign-in is what lets alerts hear follows and subs.",
+      q: "Can every server have its own list?",
+      a: "Yes. Each server has its own streamers, channel, and look.",
     },
     {
-      q: "Does the OBS link change when I edit the look?",
-      a: "No. The look is saved on your sign-in. Copy the link once. Use New link if you want the old one to stop.",
+      q: "What if someone is live on Twitch and Kick?",
+      a: "They get one spot on the board with a button for each.",
+    },
+    {
+      q: "Who gets the big pictures?",
+      a: "Up to five streamers. The ones you pin come first, then whoever went live most recently. Everyone else who’s live is listed below them.",
+    },
+    {
+      q: "Can the bot read our messages?",
+      a: "It doesn’t read or store what people write. It only posts and updates the board.",
     },
   ],
 };
 
-export const tools: Tool[] = [portraitClip, chatOverlay, alerts];
+export const tools: Tool[] = [portraitClip, chatGG, streamerNotis];
+
+export function isExternal(href: string) {
+  return href.startsWith("http");
+}

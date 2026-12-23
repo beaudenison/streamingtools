@@ -30,14 +30,14 @@ const refreshMs = 15_000;
 function SignOut() {
   return (
     <form action="/api/featured/sign-out" method="post">
-      <button className="btn btn-ghost" type="submit">
+      <button className="btn btn-quiet" type="submit">
         Sign out
       </button>
     </form>
   );
 }
 
-export default function FeaturedDashboard({ error }: { error: string }) {
+export default function FeaturedDashboard() {
   const [account, setAccount] = useState<Account | null>(null);
   const [guildId, setGuildId] = useState("");
   const [board, setBoard] = useState<Board | null>(null);
@@ -124,12 +124,12 @@ export default function FeaturedDashboard({ error }: { error: string }) {
     if (!res?.ok || !data) return setNote(data?.error || "Couldn’t save. Try again.");
     setBoard((was) => (was ? { ...was, settings: data.settings, revision: data.revision } : was));
     setSettings(data.settings);
-    setNote("Saved. Discord updates within a minute.");
+    setNote("Saved. Discord updates within a minute or two.");
   }
 
   if (!account) {
     return (
-      <div className="account-block fs-block">
+      <div className="card">
         <p className="hint">{problem || "Loading…"}</p>
         {problem ? <SignOut /> : null}
       </div>
@@ -138,26 +138,26 @@ export default function FeaturedDashboard({ error }: { error: string }) {
 
   if (!account.signedIn) {
     return (
-      <div className="account-block fs-block">
-        {error ? <p className="hint">{error}</p> : null}
+      <div className="card">
         <div className="actions">
           <a className="btn" href="/api/featured/auth">
             Sign in with Discord
           </a>
         </div>
-        <p className="hint">
-          This reads your Discord name and the list of servers you are in. It can’t read messages.
-        </p>
+        <p className="hint">Your sign-in ended. Sign in again to edit your boards.</p>
       </div>
     );
   }
 
   if (!account.allowed) {
     return (
-      <div className="account-block fs-block">
-        <p className="lede">This is a private beta, and this Discord account is not on the list yet.</p>
+      <div className="card">
+        <h2>You’re not on the beta list yet</h2>
+        <p>
+          Send your Discord ID to <a href="https://x.com/beaudenison">@beaudenison</a> to ask for access.
+        </p>
         <p className="hint">
-          Your Discord id is <code>{account.id}</code>.
+          Your Discord ID is <code>{account.id}</code>.
         </p>
         <SignOut />
       </div>
@@ -168,8 +168,8 @@ export default function FeaturedDashboard({ error }: { error: string }) {
   const channel = board?.channels.find((item) => item.id === settings?.channelId);
 
   return (
-    <div className="chat-builder">
-      <div className="chat-controls">
+    <div className="dash">
+      <div className="fields">
         <label>
           Server
           <select
@@ -193,27 +193,34 @@ export default function FeaturedDashboard({ error }: { error: string }) {
           <SignOut />
         </div>
       </div>
-      {!account.servers.length ? (
-        <p className="hint">You don’t have Manage Server in any Discord server.</p>
+      {account.servers.length && !guildId ? (
+        <p className="hint">Pick the server you want a board in.</p>
       ) : null}
-      {problem ? <p className="hint">{problem}</p> : null}
+      {!account.servers.length ? (
+        <p className="hint">
+          You need the Manage Server permission in a Discord server to add a board. Ask the owner to give it
+          to you, or make your own server.
+        </p>
+      ) : null}
+      {problem ? <p className="notice" role="alert">{problem}</p> : null}
 
       {server && board && !board.installed ? (
-        <div className="account-block">
-          <p className="lede">The bot isn’t in {server.name} yet.</p>
+        <div className="card">
+          <h2>Add the bot to {server.name}</h2>
+          <p>Discord opens in a new tab. Approve it there, then come back here.</p>
           <div className="actions">
             <a className="btn" href={server.invite} target="_blank" rel="noopener noreferrer">
               Add the bot
             </a>
             <button
-              className="btn btn-ghost"
+              className="btn btn-quiet"
               type="button"
               onClick={() => {
                 void loadServers();
                 void loadBoard(guildId, true);
               }}
             >
-              I added it
+              I’ve added it
             </button>
           </div>
           <p className="hint">It can take up to a minute to show up here after you add it.</p>
@@ -233,8 +240,10 @@ export default function FeaturedDashboard({ error }: { error: string }) {
           </p>
           {board.report?.error ? <p className="fs-error">{board.report.error}</p> : null}
 
+          <div className="dash-columns">
+          <div className="dash-main">
           <section className="fs-section">
-            <h3>Streamers</h3>
+            <h2>Streamers</h2>
             <StreamerList
               key={guildId}
               streamers={settings.streamers}
@@ -243,8 +252,8 @@ export default function FeaturedDashboard({ error }: { error: string }) {
           </section>
 
           <section className="fs-section">
-            <h3>Board</h3>
-            <div className="chat-controls">
+            <h2>Board</h2>
+            <div className="fields">
               <label>
                 Channel
                 <select
@@ -289,32 +298,34 @@ export default function FeaturedDashboard({ error }: { error: string }) {
                 />
               </label>
               <label>
-                Accent
+                Stripe color
                 <input
                   type="color"
                   value={settings.accent}
                   onChange={(event) => change({ accent: event.target.value })}
                 />
               </label>
-              <label className="chat-toggle">
+              <label className="check">
                 <input
                   type="checkbox"
                   checked={settings.showOffline}
                   onChange={(event) => change({ showOffline: event.target.checked })}
                 />
-                List who is offline
+                List who’s offline
               </label>
             </div>
             <p className="hint">
-              A channel shows up here when the bot can see it, post, and attach files. A ping only
+              Can’t find a channel? Let the bot view it, send messages, and attach files there. A ping only
               notifies people if the role allows anyone to mention it.
             </p>
           </section>
 
-          <section className="fs-section">
-            <h3>Preview</h3>
+          </div>
+          <section className="fs-section dash-preview">
+            <h2>Preview</h2>
             <BoardPreview settings={settings} report={board.report} />
           </section>
+          </div>
 
           <div className="fs-save">
             <button className="btn" type="button" disabled={!dirty || saving} onClick={save}>
@@ -322,7 +333,7 @@ export default function FeaturedDashboard({ error }: { error: string }) {
             </button>
             {dirty ? (
               <button
-                className="btn btn-ghost"
+                className="btn btn-quiet"
                 type="button"
                 onClick={() => {
                   setNote("");

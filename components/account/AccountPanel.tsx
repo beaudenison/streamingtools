@@ -12,16 +12,17 @@ export default function AccountPanel({
   if (!viewer) {
     return (
       <div className="account-block">
-        {error ? <p className="hint">{error}</p> : null}
-        <p className="lede">
-          Sign in with Twitch or Kick. Alerts can then use follows, subs, raids, cheers,
-          and KICKs. Chat keeps one saved look, so the OBS link stays the same.
+        {error ? (
+        <p className="notice" role="alert">
+          {error}
         </p>
+      ) : null}
+        <p>Sign in with the same account you used before to see or delete what’s saved.</p>
         <div className="actions">
           <a className="btn" href="/api/auth/twitch?return=/account">
             Sign in with Twitch
           </a>
-          <a className="btn btn-ghost" href="/api/auth/kick?return=/account">
+          <a className="btn" href="/api/auth/kick?return=/account">
             Sign in with Kick
           </a>
         </div>
@@ -33,7 +34,11 @@ export default function AccountPanel({
 
   return (
     <div className="account-block">
-      {error ? <p className="hint">{error}</p> : null}
+      {error ? (
+        <p className="notice" role="alert">
+          {error}
+        </p>
+      ) : null}
       <Channel
         name="Twitch"
         platform="twitch"
@@ -48,7 +53,7 @@ export default function AccountPanel({
       />
       <div className="actions">
         <form action="/api/auth/sign-out" method="post">
-          <button className="btn btn-ghost" type="submit">
+          <button className="btn btn-quiet" type="submit">
             Sign out
           </button>
         </form>
@@ -56,13 +61,13 @@ export default function AccountPanel({
           action="/api/account/delete"
           method="post"
           onSubmit={(event) => {
-            if (!confirm("Delete this sign-in, the saved chat look, and the alert link?")) {
+            if (!confirm("Delete your sign-in, saved chat look, and alert link? Overlays in your OBS will stop working.")) {
               event.preventDefault();
             }
           }}
         >
-          <button className="btn btn-ghost" type="submit">
-            Delete
+          <button className="btn btn-quiet" type="submit">
+            Delete everything
           </button>
         </form>
       </div>
@@ -82,7 +87,7 @@ function Channel({
   last: boolean;
 }) {
   return (
-    <section className="notes">
+    <section className="card">
       <h2>{name}</h2>
       {link ? (
         <>
@@ -96,7 +101,7 @@ function Channel({
               if (!last) return;
               if (
                 !confirm(
-                  "This is the last channel. Disconnecting deletes the saved chat look and the alert link.",
+                  "This is your last channel. Disconnecting deletes your saved chat look and alert link.",
                 )
               ) {
                 event.preventDefault();
@@ -104,7 +109,7 @@ function Channel({
             }}
           >
             <input type="hidden" name="platform" value={platform} />
-            <button className="btn btn-ghost" type="submit">
+            <button className="btn btn-quiet" type="submit">
               Disconnect
             </button>
           </form>

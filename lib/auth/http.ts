@@ -1,6 +1,6 @@
 import { site } from "@/lib/site";
 
-const returns = new Set(["/", "/chat", "/alerts", "/account"]);
+const returns = new Set(["/", "/account"]);
 
 export function appOrigin(request: Request) {
   const url = new URL(request.url);

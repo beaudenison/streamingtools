@@ -2,7 +2,6 @@ import { sanitizeAlertSettings } from "@/lib/alerts/settings";
 import { sanitizeSettings } from "@/lib/chat/settings";
 import { db } from "@/lib/db";
 import { alertTypes, type NormalizedEvent } from "@/lib/events/types";
-import { randomToken } from "@/lib/secret";
 
 type AlertRow = {
   id: string;
@@ -15,44 +14,6 @@ type AlertRow = {
   created_at: Date;
 };
 
-export async function readChatConfig(userId: string) {
-  const database = await db();
-  if (!database) return null;
-  const rows = await database<{ overlay_key: string; settings: unknown }[]>`
-    select overlay_key, settings from chat_configs where user_id = ${userId}
-  `;
-  if (!rows[0]) return null;
-  return { overlayKey: rows[0].overlay_key, settings: sanitizeSettings(rows[0].settings) };
-}
-
-export async function saveChatConfig(userId: string, settings: unknown) {
-  const database = await db();
-  if (!database) throw new Error("database missing");
-  const clean = sanitizeSettings(settings);
-  const key = randomToken();
-  const rows = await database<{ overlay_key: string }[]>`
-    insert into chat_configs (user_id, overlay_key, settings)
-    values (${userId}, ${key}, ${database.json(clean)})
-    on conflict (user_id) do update set
-      settings = excluded.settings,
-      updated_at = now()
-    returning overlay_key
-  `;
-  return { overlayKey: rows[0].overlay_key, settings: clean };
-}
-
-export async function rotateChatKey(userId: string) {
-  const database = await db();
-  if (!database) throw new Error("database missing");
-  const key = randomToken();
-  const rows = await database<{ overlay_key: string }[]>`
-    update chat_configs set overlay_key = ${key}, updated_at = now()
-    where user_id = ${userId}
-    returning overlay_key
-  `;
-  return rows[0]?.overlay_key ?? "";
-}
-
 export async function chatSettingsForKey(key: string) {
   const database = await db();
   if (!database || !key) return null;
@@ -61,47 +22,6 @@ export async function chatSettingsForKey(key: string) {
   `;
   if (!rows[0]) return null;
   return sanitizeSettings(rows[0].settings);
-}
-
-export async function readAlertConfig(userId: string) {
-  const database = await db();
-  if (!database) return null;
-  const key = randomToken();
-  const rows = await database<{ overlay_key: string; settings: unknown }[]>`
-    insert into alert_configs (user_id, overlay_key, settings)
-    values (${userId}, ${key}, ${database.json(sanitizeAlertSettings(null))})
-    on conflict (user_id) do update set user_id = excluded.user_id
-    returning overlay_key, settings
-  `;
-  return {
-    overlayKey: rows[0].overlay_key,
-    settings: sanitizeAlertSettings(rows[0].settings),
-  };
-}
-
-export async function saveAlertConfig(userId: string, settings: unknown) {
-  const database = await db();
-  if (!database) throw new Error("database missing");
-  const clean = sanitizeAlertSettings(settings);
-  await readAlertConfig(userId);
-  const rows = await database<{ overlay_key: string }[]>`
-    update alert_configs set settings = ${database.json(clean)}, updated_at = now()
-    where user_id = ${userId}
-    returning overlay_key
-  `;
-  return { overlayKey: rows[0].overlay_key, settings: clean };
-}
-
-export async function rotateAlertKey(userId: string) {
-  const database = await db();
-  if (!database) throw new Error("database missing");
-  const key = randomToken();
-  const rows = await database<{ overlay_key: string }[]>`
-    update alert_configs set overlay_key = ${key}, updated_at = now()
-    where user_id = ${userId}
-    returning overlay_key
-  `;
-  return rows[0]?.overlay_key ?? "";
 }
 
 export async function insertAlert(

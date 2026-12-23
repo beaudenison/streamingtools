@@ -1,11 +1,9 @@
 export const site = {
   name: "Streaming Tools",
   url: "https://www.streamingtools.xyz",
-  title: "Streaming Tools for OBS, Twitch, and Kick",
+  title: "Streaming Tools: free tools for Twitch and Kick streamers",
   description:
-    "Free tools for streamers. Twitch and Kick chat and alerts for OBS and Streamlabs, and a Windows app that turns landscape recordings into vertical shorts.",
-  tagline:
-    "Free tools for people who stream. Twitch and Kick chat and alerts for OBS or Streamlabs, and vertical clips for YouTube Shorts, TikTok, and Reels.",
+    "Free tools for streamers. Make vertical clips from your recordings, run Twitch and Kick chat in one feed, and show your Discord who’s live.",
   twitter: "@beaudenison",
   author: "Beau Denison",
 };

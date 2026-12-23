@@ -1,0 +1,169 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/700.css";
+@import "@fontsource/comic-neue/400.css";
+@import "@fontsource/comic-neue/700.css";
+@import "@fontsource/press-start-2p";
+
+/* The browser sources OBS loads. Nothing here is used by the public pages. */
+:root {
+  --font-inter: "Inter Variable";
+  --font-roboto: "Roboto";
+  --font-comic: "Comic Neue";
+  --font-pixel: "Press Start 2P";
+}
+
+.chat-feed {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.chat-feed-right {
+  align-items: flex-end;
+}
+
+.chat-feed-right .chat-line {
+  text-align: right;
+}
+
+.chat-line {
+  display: block;
+  max-width: 100%;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.chat-line.has-bg {
+  background: var(--chat-msg-bg);
+  border-radius: var(--chat-radius);
+  padding: 6px 8px;
+}
+
+.chat-line.is-in {
+  animation: rise 0.28s ease both;
+}
+
+.chat-line.is-mention {
+  box-shadow: inset 2px 0 0 var(--accent);
+  padding-left: 8px;
+}
+
+.chat-platform,
+.chat-badge,
+.chat-emote {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.chat-platform,
+.chat-badge {
+  width: 18px;
+  height: 18px;
+  margin-right: 5px;
+}
+
+.chat-name {
+  font-weight: 600;
+  margin-right: 0.35em;
+}
+
+.chat-name.is-stack {
+  margin-right: 0;
+}
+
+.chat-empty {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+}
+
+.chat-overlay-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.chat-overlay-root .chat-feed {
+  height: 100%;
+  padding: 8px;
+}
+
+.chat-overlay-root .chat-empty {
+  display: none;
+}
+
+html:has(.chat-overlay-root),
+html:has(.chat-overlay-root) body,
+html:has(.alert-overlay-root),
+html:has(.alert-overlay-root) body {
+  background: transparent !important;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.alert-overlay {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.alert-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: min(860px, calc(100% - 48px));
+  margin: 0;
+  padding: 18px 22px;
+  background: rgba(0, 0, 0, 0.72);
+  border-radius: 8px;
+  animation: alert-in 0.25s ease;
+}
+
+.alert-card i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex: none;
+}
+
+.alert-card p {
+  margin: 0;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes alert-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-line.is-in {
+    animation: none;
+  }
+}

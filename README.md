@@ -1,16 +1,18 @@
 # Streaming Tools
 
 **[streamingtools.xyz](https://www.streamingtools.xyz)** — free tools for people who stream.
-Twitch and Kick chat and alerts for OBS or Streamlabs, and vertical clips for YouTube Shorts, TikTok, and Reels.
+Vertical clips from recordings, Twitch and Kick chat in one feed, and a Discord board that shows who's live.
 
 ## Tools
 
 | Tool | What it does | Where |
 |---|---|---|
-| **Chat Overlay** | Twitch and Kick chat in an OBS / Streamlabs browser source. Style messages, badges and filters, show one platform or both. No account needed; sign in to keep the overlay link the same when you change the look. | [`/chat`](https://www.streamingtools.xyz/chat) |
-| **Alerts** | Follow, sub, resub, gifted sub, raid, cheer and KICKs alerts for Twitch and Kick in one browser source. Sign in with Twitch, Kick, or both. | [`/alerts`](https://www.streamingtools.xyz/alerts) |
-| **Portrait Clip** | Windows app that turns a landscape OBS / Streamlabs recording into a vertical short — facecam on top, gameplay below. No account, no watermark, renders locally. | [`/portrait-clip`](https://www.streamingtools.xyz/portrait-clip) · source: [beaudenison/portrait-clip](https://github.com/beaudenison/portrait-clip) |
-| **Streamer Notis** (private beta) | One Discord message that shows which of your featured streamers are live on Twitch and Kick. Managed on the site, posted by a bot that runs on a Raspberry Pi. | `/streamer-notis` · bot: [`bot/`](bot/README.md) |
+| **Portrait Clip** | Windows app that turns a landscape OBS / Streamlabs recording into a vertical short — facecam on top, gameplay below. No account, no watermark, renders locally. | [Microsoft Store](https://apps.microsoft.com/detail/9NKKV0ZWGV09) · [`/portrait-clip`](https://www.streamingtools.xyz/portrait-clip) · source: [beaudenison/portrait-clip](https://github.com/beaudenison/portrait-clip) |
+| **ChatGG** | Twitch and Kick chat in one feed, with moderation and an OBS overlay for chat and alerts. A separate site. | [chatgg.app](https://chatgg.app) |
+| **Streamer Notis** (private beta) | One Discord message that shows which of your featured streamers are live on Twitch and Kick. Managed on the site, posted by a bot that runs on a small Linux server. | `/streamer-notis` · bot: [`bot/`](bot/README.md) |
+
+Chat Overlay and Alerts were replaced by ChatGG. `/chat` and `/alerts` redirect, but `/chat/overlay` and
+`/alerts/overlay` stay so browser sources people already have in OBS keep working.
 
 ## Stack
 
@@ -23,13 +25,12 @@ Twitch and Kick chat and alerts for OBS or Streamlabs, and vertical clips for Yo
 ## Project layout
 
 ```
-app/(site)/        public pages: home, chat, alerts, portrait-clip, account, privacy
-app/chat/overlay   the chat browser source OBS loads
-app/alerts/overlay the alerts browser source OBS loads
-app/(site)/streamer-notis the Streamer Notis dashboard (not linked from the home page yet)
+app/(site)/        public pages: home, portrait-clip, streamer-notis, account, privacy, terms
+app/chat/overlay   the older chat browser source, kept for existing OBS setups
+app/alerts/overlay the older alerts browser source, kept for existing OBS setups
 app/api/           auth (Twitch, Kick), webhooks, overlay config, account, cron, featured
 bot/               the Streamer Notis Discord bot, not deployed to Vercel
-components/        UI (customizers, feeds, header/footer)
+components/        UI (header/footer, samples, overlay feeds, board dashboard)
 lib/               chat parsing, alert mapping, auth, db, SEO, tool definitions (lib/tools.ts)
 db/schema.sql      database tables
 ```
@@ -42,7 +43,7 @@ cp .env.example .env.local   # fill in the values
 npm run dev                  # http://localhost:3000
 ```
 
-The chat overlay works without any env vars. Sign-in and alerts need a database and Twitch / Kick app credentials:
+The public pages work without any env vars. Sign-in, alerts and Streamer Notis need a database and Twitch / Kick app credentials:
 
 | Variable | Used for |
 |---|---|

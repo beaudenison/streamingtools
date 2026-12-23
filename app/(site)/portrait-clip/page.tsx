@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Faq from "@/components/Faq";
+import Steps from "@/components/Steps";
+import VerticalCut from "@/components/VerticalCut";
 import { breadcrumb, faqPage, jsonLd, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { portraitClip } from "@/lib/tools";
+import { installerUrl, portraitClip, storeUrl } from "@/lib/tools";
 
 export const metadata: Metadata = pageMeta({
   title: portraitClip.seoTitle,
@@ -21,24 +22,21 @@ const appJsonLd = {
       description: portraitClip.description,
       applicationCategory: "MultimediaApplication",
       applicationSubCategory: "Video editing",
-      operatingSystem: "Windows 10",
-      softwareVersion: portraitClip.version,
+      operatingSystem: "Windows 10, Windows 11",
       url: `${site.url}/portrait-clip`,
       image: `${site.url}/icons/portrait-clip.png`,
-      downloadUrl: portraitClip.download,
+      screenshot: `${site.url}/portrait-clip/editor.webp`,
+      installUrl: storeUrl,
+      downloadUrl: storeUrl,
       isAccessibleForFree: true,
       featureList: [
         "Imports MP4, MOV, MKV, WEBM, and AVI from OBS or Streamlabs",
         "Facecam on top of a vertical frame, gameplay underneath",
-        "Zoom instead of stretch",
-        "Local compile at 720p or 1080p, 30 or 60 fps",
+        "Split and trim on a timeline",
+        "Local export at 720p or 1080p, 30 or 60 fps",
         "No account and no watermark",
       ],
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       author: { "@id": `${site.url}/#beau` },
     },
     breadcrumb([
@@ -49,74 +47,91 @@ const appJsonLd = {
   ],
 };
 
+const shots = [
+  {
+    src: "/portrait-clip/zoom.webp",
+    title: "Zoom in on what matters",
+    text: "Resize the camera or gameplay box and the picture zooms to fit. It never stretches.",
+    alt: "Portrait Clip with the camera zoomed in on the face",
+  },
+  {
+    src: "/portrait-clip/timeline.webp",
+    title: "Cut it down to the moment",
+    text: "Split anywhere on the timeline, trim each piece, and delete the rest.",
+    alt: "Portrait Clip with a recording split into pieces on the timeline",
+  },
+  {
+    src: "/portrait-clip/compile.webp",
+    title: "Export on your own PC",
+    text: "Pick the quality and frame rate. Nothing gets uploaded, and there’s no watermark.",
+    alt: "Portrait Clip’s export window with quality and frame rate choices",
+  },
+];
+
 export default function PortraitClipPage() {
   return (
-    <main className="main">
+    <main className="wrap main" id="content">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(appJsonLd) }}
       />
-      <Link href="/" className="back">
-        ← Tools
-      </Link>
-
-      <div className="tool-hero">
-        <div className="tool-hero-top">
-          <img
-            className="tool-icon"
-            src={portraitClip.icon}
-            alt=""
-            width={64}
-            height={64}
-          />
-          <div>
-            <h1>{portraitClip.name}</h1>
-            <p className="lede">{portraitClip.description}</p>
-            <ul className="meta">
-              <li>{portraitClip.platform}</li>
-              <li>OBS · Streamlabs</li>
-              <li>v{portraitClip.version}</li>
-              <li>Local · no account · no watermark</li>
-            </ul>
+      <section className="panel panel-clip panel-hero">
+        <div className="panel-copy">
+          <img src={portraitClip.icon} alt="" width={56} height={56} />
+          <h1>{portraitClip.name}</h1>
+          <p>
+            Turn your OBS and Streamlabs recordings into vertical clips for TikTok, YouTube Shorts, and
+            Instagram Reels.
+          </p>
+          <div className="actions">
+            <a className="btn" href={storeUrl} target="_blank" rel="noopener noreferrer">
+              Get it on Microsoft Store
+            </a>
           </div>
-        </div>
-
-        <div className="actions">
-          <a
-            className="btn"
-            href={portraitClip.download}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Download {portraitClip.version}
-          </a>
-          <p className="hint">
-            Windows may warn that the app is unsigned. Choose More info, then Run
-            anyway. Running this setup replaces an older Portrait Clip. Your clips
-            stay on this PC.
+          <p className="fine">
+            Free for Windows 10 and 11. No account, no watermark. You can also{" "}
+            <a href={installerUrl} target="_blank" rel="noopener noreferrer">
+              download the installer
+            </a>
+            .
           </p>
         </div>
-      </div>
-
-      <section className="notes">
-        <h2>What’s new in {portraitClip.version}</h2>
-        <ul>
-          {(portraitClip.notes ?? []).map((note) => (
-            <li key={note}>{note}</li>
-          ))}
-        </ul>
+        <VerticalCut />
       </section>
 
-      <div className="steps">
-        {(portraitClip.steps ?? []).map((step, i) => (
-          <div key={step} className="step">
-            <span className="step-n">0{i + 1}</span>
-            <p>{step}</p>
-          </div>
-        ))}
-      </div>
+      <Steps title="From recording to clip" items={portraitClip.steps} />
+
+      <section className="block">
+        <h2>Inside the app</h2>
+        <img
+          className="shot"
+          src="/portrait-clip/editor.webp"
+          alt="The Portrait Clip editor, with the recording on the left and the vertical clip on the right"
+          width={1600}
+          height={900}
+          loading="lazy"
+        />
+        <div className="shots">
+          {shots.map((shot) => (
+            <figure key={shot.src}>
+              <img className="shot" src={shot.src} alt={shot.alt} width={960} height={600} loading="lazy" />
+              <figcaption>
+                <h3>{shot.title}</h3>
+                <p>{shot.text}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
 
       <Faq items={portraitClip.faqs} />
+
+      <section className="closer">
+        <h2>Make your first clip</h2>
+        <a className="btn" href={storeUrl} target="_blank" rel="noopener noreferrer">
+          Get it on Microsoft Store
+        </a>
+      </section>
     </main>
   );
 }

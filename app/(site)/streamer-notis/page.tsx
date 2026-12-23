@@ -1,58 +1,84 @@
-import Link from "next/link";
 import Faq from "@/components/Faq";
+import Steps from "@/components/Steps";
+import BoardSample from "@/components/featured/BoardSample";
 import FeaturedDashboard from "@/components/featured/FeaturedDashboard";
-import { featured } from "@/lib/featured/tool";
+import { discordViewer } from "@/lib/featured/discord";
 import { pageMeta } from "@/lib/seo";
+import { streamerNotis } from "@/lib/tools";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = {
   ...pageMeta({
-    title: featured.seoTitle,
-    description: featured.description,
+    title: streamerNotis.seoTitle,
+    description: streamerNotis.description,
     path: "/streamer-notis",
-    keywords: featured.keywords,
+    keywords: streamerNotis.keywords,
   }),
-  // Remove this line, and add the tool to `tools` and the sitemap, to open it to everyone.
+  // To open it to everyone: set FEATURED_ALLOWED_DISCORD_IDS to *, remove this line and the
+  // Beta tags, and add the page to the sitemap.
   robots: { index: false, follow: false },
 };
 
 const errors: Record<string, string> = {
-  setup: "Discord sign-in is not set up on this server yet.",
+  setup: "Discord sign-in isn’t set up on this server yet.",
   denied: "The sign-in was cancelled.",
-  failed: "Sign-in did not finish. Try again.",
+  failed: "Sign-in didn’t finish. Try again.",
 };
 
-export default async function FeaturedPage({
+export default async function StreamerNotisPage({
   searchParams,
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
   const query = await searchParams;
-  return (
-    <main className="main">
-      <Link href="/" className="back">
-        ← Tools
-      </Link>
-      <div className="tool-hero">
-        <div className="tool-hero-top">
-          <img className="tool-icon" src={featured.icon} alt="" width={64} height={64} />
-          <div>
-            <h1>{featured.name}</h1>
-            <p className="lede">{featured.description}</p>
-          </div>
+  const error = query.error ? errors[query.error] || "" : "";
+  const viewer = await discordViewer().catch(() => null);
+
+  if (viewer) {
+    return (
+      <main className="wrap main" id="content">
+        <div className="page-title">
+          <img src={streamerNotis.icon} alt="" width={40} height={40} />
+          <h1>{streamerNotis.name}</h1>
         </div>
-      </div>
-      <FeaturedDashboard error={query.error ? errors[query.error] || "" : ""} />
-      <div className="steps">
-        {(featured.steps ?? []).map((step, i) => (
-          <div key={step} className="step">
-            <span className="step-n">0{i + 1}</span>
-            <p>{step}</p>
+        <FeaturedDashboard />
+        <Faq items={streamerNotis.faqs} />
+      </main>
+    );
+  }
+
+  return (
+    <main className="wrap main" id="content">
+      <section className="panel panel-notis panel-hero">
+        <div className="panel-copy">
+          <img src="/icons/streamer-notis-dark.svg" alt="" width={56} height={56} />
+          <h1>
+            {streamerNotis.name} <span className="tag">Beta</span>
+          </h1>
+          <p>
+            Show your Discord which of your streamers are live on Twitch and Kick, in one message that
+            keeps itself up to date.
+          </p>
+          {error ? (
+            <p className="notice" role="alert">
+              {error}
+            </p>
+          ) : null}
+          <div className="actions">
+            <a className="btn" href="/api/featured/auth">
+              Sign in with Discord
+            </a>
           </div>
-        ))}
-      </div>
-      <Faq items={featured.faqs} />
+          <p className="fine">
+            Free. Signing in shares your Discord name and your list of servers, never your messages. It’s
+            invite-only during the beta.
+          </p>
+        </div>
+        <BoardSample />
+      </section>
+      <Steps title="Set up in three steps" items={streamerNotis.steps} />
+      <Faq items={streamerNotis.faqs} />
     </main>
   );
 }

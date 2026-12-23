@@ -37,10 +37,6 @@ function link(row: Row): ChannelLink | null {
   };
 }
 
-export function viewerName(viewer: Viewer) {
-  return viewer.twitch?.displayName || viewer.kick?.displayName || "Account";
-}
-
 export async function viewer(): Promise<Viewer | null> {
   try {
     const database = await db();

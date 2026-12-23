@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Streaming Tools — Twitch and Kick chat for OBS, and vertical clips from landscape recordings.";
+  "Streaming Tools: vertical clips, Twitch and Kick chat, and a Discord live board.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,7 +16,7 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "center",
           padding: 88,
-          background: "#000000",
+          background: "#0c0c0d",
           color: "#f8f8f8",
         }}
       >
@@ -52,12 +52,12 @@ export default function Image() {
             marginTop: 22,
             marginLeft: 50,
             fontSize: 32,
-            color: "#a4a4a4",
+            color: "#c4c4c8",
             lineHeight: 1.35,
           }}
         >
-          <div>Twitch and Kick chat for OBS.</div>
-          <div>Vertical clips from landscape recordings.</div>
+          <div>Make clips, keep up with chat,</div>
+          <div>and tell your Discord who’s live.</div>
         </div>
       </div>
     ),

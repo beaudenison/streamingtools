@@ -1,17 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { jsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const sans = Space_Grotesk({
-  subsets: ["latin"],
+// Fonts ship with the site. Downloading them from Google during a build made builds fail at random.
+const sans = localFont({
+  src: "./fonts/space-grotesk.woff2",
+  weight: "300 700",
   variable: "--font-sans",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#0c0c0d",
   colorScheme: "dark",
 };
 
@@ -32,9 +34,10 @@ export const metadata: Metadata = {
     "Streamlabs",
     "Twitch",
     "Kick",
-    "YouTube",
-    "chat overlay",
+    "Discord",
     "vertical clips",
+    "stream chat",
+    "live notifications",
     "YouTube Shorts",
     "TikTok",
     "Reels",

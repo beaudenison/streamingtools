@@ -6,6 +6,13 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/**": ["./db/schema.sql"],
   },
+  // Temporary on purpose: browsers remember permanent ones, and these could move again.
+  async redirects() {
+    return [
+      { source: "/chat", destination: "https://chatgg.app", permanent: false },
+      { source: "/alerts", destination: "/", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

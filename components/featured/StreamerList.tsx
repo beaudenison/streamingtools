@@ -54,8 +54,8 @@ export default function StreamerList({
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (!twitch.trim() && !kick.trim()) return setNote("Enter a Twitch name, a Kick name, or both.");
-    if (twitch.trim() && !cleanLogin("twitch", twitch)) return setNote("That is not a Twitch name.");
-    if (kick.trim() && !cleanLogin("kick", kick)) return setNote("That is not a Kick name.");
+    if (twitch.trim() && !cleanLogin("twitch", twitch)) return setNote("That isn’t a Twitch name.");
+    if (kick.trim() && !cleanLogin("kick", kick)) return setNote("That isn’t a Kick name.");
     setBusy(true);
     setNote("");
     try {
@@ -115,7 +115,7 @@ export default function StreamerList({
               <div className="fs-row-actions">
                 <button
                   type="button"
-                  className="chat-chip"
+                  className="chip"
                   aria-label={`Move ${item.name} up`}
                   disabled={index === 0}
                   onClick={() => move(item.id, index - 1)}
@@ -124,7 +124,7 @@ export default function StreamerList({
                 </button>
                 <button
                   type="button"
-                  className="chat-chip"
+                  className="chip"
                   aria-label={`Move ${item.name} down`}
                   disabled={index === streamers.length - 1}
                   onClick={() => move(item.id, index + 1)}
@@ -133,7 +133,7 @@ export default function StreamerList({
                 </button>
                 <button
                   type="button"
-                  className={`chat-chip ${item.pinned ? "is-on" : ""}`}
+                  className={`chip ${item.pinned ? "is-on" : ""}`}
                   aria-pressed={item.pinned}
                   aria-label={`Pin ${item.name}`}
                   onClick={() =>
@@ -146,7 +146,7 @@ export default function StreamerList({
                 </button>
                 <button
                   type="button"
-                  className="chat-chip"
+                  className="chip"
                   aria-label={`Edit ${item.name}`}
                   onClick={() => edit(item)}
                 >
@@ -154,7 +154,7 @@ export default function StreamerList({
                 </button>
                 <button
                   type="button"
-                  className="chat-chip"
+                  className="chip"
                   aria-label={`Remove ${item.name}`}
                   onClick={() => {
                     if (editing === item.id) clear();
@@ -168,10 +168,10 @@ export default function StreamerList({
           ))}
         </ul>
       ) : (
-        <p className="hint">No streamers yet. Add the first one below.</p>
+        <p className="hint">No streamers yet. Add your first one here.</p>
       )}
       {streamers.length < maxStreamers || editing ? (
-        <form className="chat-controls fs-add" onSubmit={submit}>
+        <form className="fields fs-add" onSubmit={submit}>
           <label>
             Twitch
             <input value={twitch} onChange={(e) => setTwitch(e.target.value)} placeholder="Name or link" />
@@ -194,7 +194,7 @@ export default function StreamerList({
               {busy ? "Checking…" : editing ? "Update streamer" : "Add streamer"}
             </button>
             {editing ? (
-              <button className="btn btn-ghost" type="button" onClick={clear}>
+              <button className="btn btn-quiet" type="button" onClick={clear}>
                 Cancel
               </button>
             ) : null}
@@ -204,7 +204,7 @@ export default function StreamerList({
           </div>
         </form>
       ) : (
-        <p className="hint">That is the limit of {maxStreamers} streamers.</p>
+        <p className="hint">You’ve reached the limit of {maxStreamers} streamers.</p>
       )}
     </div>
   );

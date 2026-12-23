@@ -65,7 +65,7 @@ export const defaultBoard: BoardSettings = {
   channelId: "",
   pingRoleId: "",
   title: "Streamer Notis",
-  accent: "#11ad32",
+  accent: "#ffc933",
   showOffline: true,
   streamers: [],
 };

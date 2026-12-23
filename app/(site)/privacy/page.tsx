@@ -2,7 +2,7 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 
 const privacyDescription =
-  "Privacy for Streaming Tools. Portrait Clip keeps videos on your PC. Chat can stay public or save a look after you sign in. Alerts use a Twitch or Kick sign-in.";
+  "How Portrait Clip, Streamer Notis, and this website handle your information.";
 
 export const metadata = pageMeta({
   title: "Privacy",
@@ -12,20 +12,16 @@ export const metadata = pageMeta({
 
 export default function PrivacyPage() {
   return (
-    <main className="main">
-      <Link href="/" className="back">
-        ← Tools
-      </Link>
-
-      <div className="tool-hero">
+    <main className="wrap main narrow" id="content">
+      <div className="intro">
         <h1>Privacy</h1>
-        <p className="lede">
-          How Portrait Clip and this website handle information. Updated December
-          22, 2026.
+        <p>
+          How Portrait Clip, Streamer Notis, and this website handle your information. Updated December 22,
+          2026.
         </p>
       </div>
 
-      <section className="notes">
+      <section className="prose">
         <h2>Portrait Clip</h2>
         <ul>
           <li>The app runs on your Windows PC. It has no account.</li>
@@ -42,15 +38,14 @@ export default function PrivacyPage() {
         </ul>
       </section>
 
-      <section className="notes">
+      <section className="prose">
         <h2>This website</h2>
         <ul>
           <li>
-            Chat Overlay and Portrait Clip work without a sign-in. Alerts, and a
-            saved chat look, use Sign in with Twitch or Kick. There is no
-            password.
+            You can browse the site without signing in. Streamer Notis uses Sign in with Discord. ChatGG is a
+            separate site with its <a href="https://chatgg.app/privacy">own privacy policy</a>.
           </li>
-          <li>The site does not use advertising or analytics cookies.</li>
+          <li>The site does not use advertising or analytics cookies. A sign-in sets one cookie to keep you signed in.</li>
           <li>
             The site counts page views with Vercel Web Analytics. It sets no
             cookies and does not follow you to other sites. Vercel describes it
@@ -69,23 +64,39 @@ export default function PrivacyPage() {
         </ul>
       </section>
 
-      <section className="notes">
-        <h2>Chat overlay</h2>
+      <section className="prose">
+        <h2>Streamer Notis</h2>
         <ul>
           <li>
-            You can type a public Twitch or Kick channel name. Your browser
-            then loads that channel’s public chat from Twitch or Kick.
+            Sign in with Discord stores your Discord id, display name, the names
+            of servers you can manage, and an encrypted access token. They are
+            deleted when you sign out, or after 7 days.
+          </li>
+          <li>
+            For each server with the bot, the site stores the server name, the
+            channels and roles you can pick, the board settings, and the public
+            Twitch and Kick channel names on the board. Removing the bot deletes
+            the channel and role list. The board settings stay in case you add it
+            back.
+          </li>
+          <li>The bot does not read or store Discord messages from people.</li>
+        </ul>
+      </section>
+
+      <section className="prose">
+        <h2>Older Chat Overlay and Alerts</h2>
+        <p>
+          These are no longer offered, but overlays already set up in OBS keep working. You can{" "}
+          <Link href="/account">see or delete your sign-in</Link> at any time.
+        </p>
+        <ul>
+          <li>
+            The chat overlay loads a channel’s public chat from Twitch or Kick in your browser source.
           </li>
           <li>
             A Kick channel lookup passes through this site on its way to Kick.
             The channel name is not saved.
           </li>
-        </ul>
-      </section>
-
-      <section className="notes">
-        <h2>Sign-in</h2>
-        <ul>
           <li>
             A sign-in stores the Twitch or Kick id, login, and display name, the
             permissions you granted, and encrypted access and refresh tokens.
@@ -107,26 +118,7 @@ export default function PrivacyPage() {
         </ul>
       </section>
 
-      <section className="notes">
-        <h2>Streamer Notis</h2>
-        <ul>
-          <li>
-            Sign in with Discord stores your Discord id, display name, the names
-            of servers you can manage, and an encrypted access token. They are
-            deleted when you sign out, or after 7 days.
-          </li>
-          <li>
-            For each server with the bot, the site stores the server name, the
-            channels and roles you can pick, the board settings, and the public
-            Twitch and Kick channel names on the board. Removing the bot deletes
-            the channel and role list. The board settings stay in case you add it
-            back.
-          </li>
-          <li>The bot does not read or store Discord messages from people.</li>
-        </ul>
-      </section>
-
-      <section className="notes">
+      <section className="prose">
         <h2>Contact</h2>
         <ul>
           <li>
