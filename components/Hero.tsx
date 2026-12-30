@@ -1,7 +1,7 @@
 import ChatSample from "@/components/ChatSample";
 import ToolLink from "@/components/ToolLink";
 import { ClipFrame } from "@/components/VerticalCut";
-import { tools } from "@/lib/tools";
+import { menu, streamSetup } from "@/lib/tools";
 
 /** The home page opener: one stream, with what each tool does for it around the screen. */
 export default function Hero() {
@@ -15,10 +15,11 @@ export default function Hero() {
             who’s live.
           </p>
           <nav className="picks" aria-label="Pick a tool">
-            {tools.map((tool) => (
+            {menu.map((tool) => (
               <ToolLink key={tool.name} href={tool.href} className="pick">
                 <img src={tool.icon} alt="" width={28} height={28} />
                 {tool.name}
+                {tool === streamSetup ? <small>Paid</small> : null}
               </ToolLink>
             ))}
           </nav>

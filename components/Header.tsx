@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import Mark from "@/components/Mark";
 import Motion from "@/components/Motion";
 import ToolLink from "@/components/ToolLink";
-import { isExternal, tools } from "@/lib/tools";
+import { isExternal, menu } from "@/lib/tools";
 
 export default function Header() {
   const path = usePathname();
@@ -18,7 +18,7 @@ export default function Header() {
           Streaming Tools
         </Link>
         <nav className="nav" aria-label="Tools">
-          {tools.map((tool) => (
+          {menu.map((tool) => (
             <ToolLink key={tool.name} href={tool.href} current={path === tool.href}>
               {tool.name}
               {isExternal(tool.href) ? (

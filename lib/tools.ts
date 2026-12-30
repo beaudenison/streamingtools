@@ -159,10 +159,17 @@ export const streamerNotis: Tool = {
   ],
 };
 
+/** A paid service with its own site. Kept out of `tools`, which is the free ones. */
+export const streamSetup = {
+  name: "StreamSetup",
+  href: "https://streamsetup.live",
+  icon: "/icons/streamsetup.svg",
+};
+
 export const homeFaqs: Faq[] = [
   {
     q: "Are these tools really free?",
-    a: "Yes. Portrait Clip, ChatGG, and Streamer Notis are all free to use.",
+    a: "Yes. Portrait Clip, ChatGG, and Streamer Notis are all free to use. StreamSetup is the one paid service here, because we set up a server for each streamer.",
   },
   {
     q: "Do they work with Kick?",
@@ -179,6 +186,9 @@ export const homeFaqs: Faq[] = [
 ];
 
 export const tools: Tool[] = [portraitClip, chatGG, streamerNotis];
+
+/** Everything the site links to from its menus. */
+export const menu = [...tools, streamSetup];
 
 export function isExternal(href: string) {
   return href.startsWith("http");

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Mark from "@/components/Mark";
 import ToolLink from "@/components/ToolLink";
-import { tools } from "@/lib/tools";
+import { menu } from "@/lib/tools";
 
 export default function Footer() {
   return (
@@ -22,7 +22,7 @@ export default function Footer() {
         </div>
         <nav className="footer-nav" aria-label="Tools and policies">
           <ul>
-            {tools.map((tool) => (
+            {menu.map((tool) => (
               <li key={tool.name}>
                 <ToolLink href={tool.href}>{tool.name}</ToolLink>
               </li>

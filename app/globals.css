@@ -373,6 +373,12 @@ a {
   transition: background 0.15s;
 }
 
+.pick small {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
 .pick:hover {
   background: #2b303b;
 }
@@ -383,8 +389,9 @@ a {
   border-radius: 24%;
 }
 
-/* A black icon needs an edge on a black page. */
-img[src="/icons/portrait-clip.png"] {
+/* Black icons need an edge on a black page. */
+img[src="/icons/portrait-clip.png"],
+img[src="/icons/streamsetup.svg"] {
   box-shadow: 0 0 0 1.5px #3d434f;
 }
 
@@ -580,6 +587,16 @@ img[src="/icons/portrait-clip.png"] {
 
 .lit-notis {
   --light: linear-gradient(200deg, #ffc933, #ff5a6a 55%, #5865f2);
+}
+
+.lit-setup {
+  --light: linear-gradient(160deg, #3ecf7a, #1fa7a0 55%, #e0529c);
+}
+
+.lit-setup img {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 /* A landscape recording and its vertical clip. Both pictures move together: the frame is 46.3% of
@@ -1435,6 +1452,33 @@ img[src="/icons/portrait-clip.png"] {
 }
 
 @media (max-width: 760px) {
+  /* The tools get their own row, so all four are always one tap away. */
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-block: 12px 2px;
+  }
+
+  .nav {
+    justify-content: space-between;
+    margin-inline: -4px;
+    gap: 0;
+  }
+
+  .nav a {
+    padding: 0 4px;
+    font-size: 14px;
+  }
+
+  .nav svg {
+    display: none;
+  }
+
+  .nav a[aria-current] {
+    background: none;
+  }
+
   .faq,
   .shots,
   .more {
@@ -1483,28 +1527,6 @@ img[src="/icons/portrait-clip.png"] {
     width: calc(100% - 32px);
   }
 
-  /* The tools get their own row, so all three are always one tap away. */
-  .header-inner {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding-block: 12px 2px;
-  }
-
-  .nav {
-    justify-content: space-between;
-    margin-inline: -8px;
-  }
-
-  .nav a {
-    padding: 0 8px;
-    font-size: 15px;
-  }
-
-  .nav a[aria-current] {
-    background: none;
-  }
-
   .copy .actions,
   .copy .btn {
     width: 100%;
@@ -1537,10 +1559,10 @@ img[src="/icons/portrait-clip.png"] {
   }
 }
 
-@media (max-width: 350px) {
+@media (max-width: 359px) {
   .nav a {
-    padding: 0 5px;
-    font-size: 14px;
+    padding: 0 1px;
+    font-size: 13px;
   }
 }
 

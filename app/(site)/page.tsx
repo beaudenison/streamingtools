@@ -16,6 +16,7 @@ import {
   portraitClip,
   storeUrl,
   streamerNotis,
+  streamSetup,
   tools,
 } from "@/lib/tools";
 
@@ -114,6 +115,40 @@ export default function HomePage() {
         </div>
         <div className="lit lit-notis">
           <BoardSample />
+        </div>
+      </section>
+
+      <section className="wrap block side">
+        <div className="copy">
+          <ToolLabel tool={streamSetup} />
+          <h2>Lose signal without ending your stream</h2>
+          <p>
+            StreamSetup is your own streaming server in the cloud. Go live from your phone or your PC, and run it
+            all from one web page. It’s a paid service, set up by hand for each streamer.
+          </p>
+          <Points
+            items={[
+              "Shows your BRB screen when your signal drops",
+              "Switches between your phone and your PC",
+              "Streams to Twitch, Kick, and YouTube at once",
+            ]}
+          />
+          <div className="actions">
+            <a className="btn" href={streamSetup.href} target="_blank" rel="noopener">
+              See the IRL streaming server
+            </a>
+          </div>
+        </div>
+        <div className="lit lit-setup">
+          <img
+            src="/streamsetup/studio-960.webp"
+            srcSet="/streamsetup/studio-960.webp 960w, /streamsetup/studio-1600.webp 1600w"
+            sizes="(max-width: 980px) min(620px, 100vw), 50vw"
+            alt="The StreamSetup page, with scenes, a live picture, audio levels, and Twitch and Kick both live"
+            width={1600}
+            height={956}
+            loading="lazy"
+          />
         </div>
       </section>
 
