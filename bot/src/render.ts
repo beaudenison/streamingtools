@@ -37,13 +37,13 @@ function detail(item: LiveStreamer) {
   const parts = [];
   if (item.game) parts.push(escape(clip(item.game, 60)));
   if (item.startedAt) parts.push(`started <t:${Math.floor(item.startedAt / 1000)}:R>`);
-  return parts.join(" • ");
+  return parts.join(" · ");
 }
 
 function links(item: LiveStreamer) {
   return item.live
     .map((on) => `[${label[on.platform]}](${channelUrl(on.platform, login(item.streamer, on.platform))})`)
-    .join(" • ");
+    .join(" · ");
 }
 
 function homeLink(streamer: Streamer) {
@@ -73,7 +73,6 @@ export function renderBoard(
   images: Record<string, string>,
 ): Component[] {
   const count = plan.featured.length + plan.more.length;
-  const status = count ? `${count} live now` : "Nobody is live right now";
   const inner: Component[] = [];
   let room = textLimit;
   const say = (content: string) => {
@@ -83,12 +82,14 @@ export function renderBoard(
   };
   const line = () => inner.push({ type: type.separator, divider: true, spacing: 1 });
 
-  say(`## ⭐ ${escape(settings.title)}\n${status}`);
+  // While someone is live, their name is the headline and the board title steps back.
+  const title = escape(settings.title);
+  say(count ? `-# ${title} · ${count} live now` : `### ${title}\nNobody’s live right now`);
 
-  for (const item of plan.featured) {
-    line();
-    const rows = [`### 🔴 ${escape(item.streamer.name)}`];
-    if (item.title) rows.push(escape(clip(item.title, 140)));
+  for (const [index, item] of plan.featured.entries()) {
+    if (index) line();
+    const rows = [`## ${escape(item.streamer.name)}`];
+    if (item.title) rows.push(`**${escape(clip(item.title, 140))}**`);
     if (detail(item)) rows.push(`-# ${detail(item)}`);
     say(rows.join("\n"));
     const image = images[item.streamer.id];
@@ -119,8 +120,8 @@ export function renderBoard(
     say(
       fit(
         plan.more.map((item) => {
-          const game = item.game ? ` • ${escape(clip(item.game, 40))}` : "";
-          return `🔴 **${escape(item.streamer.name)}**${game} • ${links(item)}`;
+          const game = item.game ? ` · ${escape(clip(item.game, 40))}` : "";
+          return `**${escape(item.streamer.name)}**${game} · ${links(item)}`;
         }),
         "\n",
         Math.floor(room * 0.7),
@@ -131,8 +132,10 @@ export function renderBoard(
   // With nobody live, the full list shows even when the offline list is off.
   if (plan.offline.length && (settings.showOffline || !count)) {
     line();
-    const prefix = count ? "-# ⚫ Offline: " : "";
-    say(prefix + fit(plan.offline.map(homeLink), count ? ", " : "\n", room - prefix.length));
+    // Plain names next to a live stream, so its buttons are the only thing to click.
+    const prefix = count ? "-# Offline: " : "";
+    const names = plan.offline.map(count ? (item) => escape(item.name) : homeLink);
+    say(prefix + fit(names, count ? ", " : " · ", room - prefix.length));
   }
 
   return [

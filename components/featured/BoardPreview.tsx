@@ -58,16 +58,24 @@ export default function BoardPreview({
 
   return (
     <div className="fs-preview" style={{ borderLeftColor: settings.accent }}>
-      <p className="fs-title">⭐ {settings.title || "Streamer Notis"}</p>
-      <p className="fs-dim">{count ? `${count} live now` : "Nobody is live right now"}</p>
+      {count ? (
+        <p className="fs-dim">
+          {settings.title || "Streamer Notis"} · {count} live now
+        </p>
+      ) : (
+        <>
+          <p className="fs-title">{settings.title || "Streamer Notis"}</p>
+          <p>Nobody’s live right now</p>
+        </>
+      )}
       {plan.featured.map((item) => (
         <div className="fs-live" key={item.streamer.id}>
-          <p className="fs-name">🔴 {item.streamer.name}</p>
-          {item.title ? <p>{item.title}</p> : null}
+          <p className="fs-name">{item.streamer.name}</p>
+          {item.title ? <p className="fs-stream">{item.title}</p> : null}
           <p className="fs-dim">
             {[item.game, item.startedAt ? `live for ${ago(item.startedAt)}` : ""]
               .filter(Boolean)
-              .join(" • ")}
+              .join(" · ")}
           </p>
           {item.thumbnail ? (
             <img src={item.thumbnail} alt="" loading="lazy" referrerPolicy="no-referrer" />
@@ -81,14 +89,14 @@ export default function BoardPreview({
         <div className="fs-live">
           {plan.more.map((item) => (
             <p key={item.streamer.id}>
-              🔴 <b>{item.streamer.name}</b>
-              {item.game ? ` • ${item.game}` : ""}
+              <b>{item.streamer.name}</b>
+              {item.game ? ` · ${item.game}` : ""}
             </p>
           ))}
         </div>
       ) : null}
       {names.length && (settings.showOffline || !count) ? (
-        <p className="fs-live fs-dim">{count ? `⚫ Offline: ${names.join(", ")}` : names.join(", ")}</p>
+        <p className="fs-live fs-dim">{count ? `Offline: ${names.join(", ")}` : names.join(" · ")}</p>
       ) : null}
     </div>
   );

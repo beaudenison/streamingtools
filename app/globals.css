@@ -1087,7 +1087,12 @@ img[src="/icons/streamsetup.svg"] {
 }
 
 .fs-preview .fs-name {
-  font-size: 16px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.fs-preview .fs-stream {
   font-weight: 600;
 }
 
@@ -1106,6 +1111,13 @@ img[src="/icons/streamsetup.svg"] {
   margin-top: 12px;
   padding-top: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* The first streamer sits right under the small board title. */
+.fs-preview .fs-dim + div.fs-live {
+  margin-top: 6px;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .fs-live img {

@@ -135,3 +135,20 @@ test("platform answers map to the same shape", () => {
   assert.equal(kick.length, 1);
   assert.equal(kick[0][1].startedAt, 0);
 });
+
+test("the live streamer is the headline, with no emoji", () => {
+  const list = [streamer("Nova"), streamer("Rook")];
+  const settings = { ...defaultBoard, title: "Our streamers", streamers: list };
+  const texts = (map: LiveMap) =>
+    renderBoard(settings, planBoard(list, map), {})[0].components!.flatMap((item) => item.content ?? []);
+  const on = texts({ [liveKey("twitch", "Nova")]: live("twitch", 5, { title: "Ranked", game: "Chess" }) });
+  assert.deepEqual(on, [
+    "-# Our streamers · 1 live now",
+    `## Nova\n**Ranked**\n-# Chess · started <t:${(now - 5 * 60_000) / 1000}:R>`,
+    "-# Offline: Rook",
+  ]);
+  const off = texts({});
+  assert.equal(off[0], "### Our streamers\nNobody’s live right now");
+  assert.match(off[1], /^\[Nova\]\(.+\) · \[Rook\]\(.+\)$/);
+  assert.doesNotMatch([...on, ...off].join(), /\p{Extended_Pictographic}/u);
+});

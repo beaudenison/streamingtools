@@ -109,9 +109,9 @@ test("one message is posted, then edited, moved and restored", async () => {
   const payload = MessagePayload.create(target, log[1].options).resolveBody() as any;
   const inner = payload.body.components[0].components;
   assert.equal(payload.body.flags, 32768);
-  assert.deepEqual(inner.map((item: any) => item.type), [10, 14, 10, 12, 1]);
-  assert.match(inner[3].items[0].media.url, /^attachment:\/\/live-a-\d+\.jpg$/);
-  assert.equal(inner[4].components[0].url, "https://www.twitch.tv/a");
+  assert.deepEqual(inner.map((item: any) => item.type), [10, 10, 12, 1]);
+  assert.match(inner[2].items[0].media.url, /^attachment:\/\/live-a-\d+\.jpg$/);
+  assert.equal(inner[3].components[0].url, "https://www.twitch.tv/a");
   await client.destroy();
   mock.restoreAll();
 });
