@@ -10,7 +10,7 @@ export type SiteConfig = {
 export type BoardState = {
   channelId: string;
   messageId: string;
-  /** Where the pings in `online` were sent. */
+  /** Where the go-live messages in `online` were sent. */
   pingChannelId: string;
   online: Online;
 };

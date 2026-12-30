@@ -11,8 +11,8 @@ import {
   type Streamer,
 } from "../../lib/featured/board.ts";
 import { readKick, readTwitch } from "./platforms.ts";
-import { countComponents, escape, pingText, renderBoard, textLength } from "./render.ts";
-import { liveMap, pingChanges, track } from "./tracker.ts";
+import { countComponents, escape, liveText, renderBoard, textLength } from "./render.ts";
+import { liveChanges, liveMap, track } from "./tracker.ts";
 
 const now = Date.parse("2026-12-22T18:00:00Z");
 
@@ -82,15 +82,14 @@ test("offline needs three checks in a row", () => {
   assert.equal(Object.keys(track(state, "twitch", [], {})).length, 0);
 });
 
-test("one ping per new stream, none for an old one", () => {
+test("one message per new stream, none for an old one", () => {
   const settings = { ...defaultBoard, pingRoleId: "123456789012345678", streamers: [streamer("a"), streamer("b")] };
   const map = { [liveKey("twitch", "a")]: live("twitch", 2), [liveKey("twitch", "b")]: live("twitch", 90) };
-  const first = pingChanges(settings, map, {}, now);
-  assert.deepEqual(first.ping.map((item) => item.streamer.id), ["a"]);
+  const first = liveChanges(settings, map, {}, now);
+  assert.deepEqual(first.fresh.map((item) => item.streamer.id), ["a"]);
   assert.equal(first.started.length, 2);
-  assert.equal(pingChanges(settings, map, { a: "1", b: "" }, now).started.length, 0);
-  assert.deepEqual(pingChanges(settings, {}, { a: "1" }, now).ended, ["a"]);
-  assert.equal(pingChanges({ ...settings, pingRoleId: "" }, map, {}, now).ping.length, 0);
+  assert.equal(liveChanges(settings, map, { a: "1", b: "" }, now).started.length, 0);
+  assert.deepEqual(liveChanges(settings, {}, { a: "1" }, now).ended, ["a"]);
 });
 
 test("the biggest possible board stays inside Discord's limits", () => {
@@ -117,7 +116,15 @@ test("the biggest possible board stays inside Discord's limits", () => {
 test("a stream title can't add formatting, links or mentions", () => {
   assert.equal(escape("[free](https://x.y) @everyone **hi**"), "\\[free\\]\\(https\\://x.y\\) \\@everyone \\*\\*hi\\*\\*");
   const plan = planBoard([streamer("a")], { [liveKey("twitch", "a")]: live("twitch", 1) });
-  assert.match(pingText("123", plan.featured[0]), /^<@&123> \*\*a\*\* is live: <https:\/\/www\.twitch\.tv\/a>$/);
+  assert.equal(liveText("", plan.featured[0]), "a is live on Twitch");
+  const [item] = planBoard([streamer("spokane_tribe", { kick: "s" })], {
+    [liveKey("twitch", "spokane_tribe")]: live("twitch", 1, { title: "War  what is\n[it](https://x.y)", game: "Diablo IV" }),
+    [liveKey("kick", "s")]: live("kick", 1),
+  }).featured;
+  assert.equal(
+    liveText("123", item),
+    "spokane_tribe is live on Twitch and Kick: War what is [it] (https://x.y) · Diablo IV <@&123>",
+  );
 });
 
 test("platform answers map to the same shape", () => {

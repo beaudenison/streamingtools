@@ -154,9 +154,16 @@ export function textLength(components: Component[]): number {
   );
 }
 
-export function pingText(roleId: string, item: LiveStreamer) {
-  const urls = item.live
-    .map((on) => `<${channelUrl(on.platform, login(item.streamer, on.platform))}>`)
-    .join(" ");
-  return `<@&${roleId}> **${escape(item.streamer.name)}** is live: ${urls}`;
+/**
+ * The line phones show as the notification. It has no escapes or bold, which could show up there as
+ * stray symbols. The role comes last so the name is read first.
+ */
+export function liveText(roleId: string, item: LiveStreamer) {
+  const where = item.live.map((on) => label[on.platform]).join(" and ");
+  const what = [clip(item.title, 140), clip(item.game, 60)].filter(Boolean).join(" · ");
+  const line = `${item.streamer.name} is live on ${where}${what ? `: ${what}` : ""}`
+    .replace(/\s+/g, " ")
+    // A stream title can't hide a link behind other words.
+    .replaceAll("](", "] (");
+  return roleId ? `${line} <@&${roleId}>` : line;
 }

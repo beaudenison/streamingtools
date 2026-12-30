@@ -72,17 +72,18 @@ test("one message is posted, then edited, moved and restored", async () => {
 
   const live = await boards.sync("g", settings, on);
   assert.equal(live?.live[0].id, "a");
-  assert.deepEqual(log.map((item) => item.what), ["send", "send", "delete", "send"]);
-  assert.equal(log[1].options.files.length, 1);
-  assert.equal(log[2].id, log[0].id, "the old board goes away");
-  assert.equal(state.boards.g.messageId, log[1].id);
-  assert.deepEqual(log[3].options.allowedMentions, { roles: [role] });
+  assert.deepEqual(log.map((item) => item.what), ["send", "send", "send", "delete"]);
+  assert.equal(log[1].options.content, `A is live on Twitch: T · G <@&${role}>`);
+  assert.deepEqual(log[1].options.allowedMentions, { roles: [role] });
+  assert.equal(log[2].options.files.length, 1);
+  assert.equal(log[3].id, log[0].id, "the old board goes away");
+  assert.equal(state.boards.g.messageId, log[2].id);
 
   await boards.sync("g", settings, on);
-  assert.equal(log.length, 4, "one new board and one ping only");
+  assert.equal(log.length, 4, "one new board and one line only");
 
   await boards.sync("g", settings, {});
-  assert.equal(log.at(-1)?.what, "delete", "the ping goes away with the stream");
+  assert.ok(!messages.has(log[1].id), "the line goes away with the stream");
   assert.equal(messages.size, 1);
 
   messages.clear();
@@ -106,9 +107,9 @@ test("one message is posted, then edited, moved and restored", async () => {
   // discord.js has to accept the raw components and keep them as they are.
   const client = new Client({ intents: [] });
   const target = { client, constructor: {} } as any;
-  const payload = MessagePayload.create(target, log[1].options).resolveBody() as any;
+  const payload = MessagePayload.create(target, log[2].options).resolveBody() as any;
   const inner = payload.body.components[0].components;
-  assert.equal(payload.body.flags, 32768);
+  assert.equal(payload.body.flags, 32768 + 4096, "a board, sent silently");
   assert.deepEqual(inner.map((item: any) => item.type), [10, 10, 12, 1]);
   assert.match(inner[2].items[0].media.url, /^attachment:\/\/live-a-\d+\.jpg$/);
   assert.equal(inner[3].components[0].url, "https://www.twitch.tv/a");
@@ -148,9 +149,16 @@ test("only a stream that just started moves the board to the bottom", async () =
 
   setFail(0);
   await boards.sync("g", settings, { [a]: info(120), [b]: info(1) });
-  assert.deepEqual(whats(), ["send", "delete"], "works without a ping role, and is tried again");
+  assert.deepEqual(whats(), ["send", "delete"], "a move that failed is tried again");
   assert.equal(messages.size, 1);
 
   await boards.sync("g", settings, { [a]: info(120) });
-  assert.deepEqual(whats(), ["edit"], "going offline is an edit");
+  whats();
+  await boards.sync("g", settings, { [a]: info(120), [b]: info(1) });
+  assert.equal(log[0].options.content, "b is live on Twitch: T · G", "works without a role");
+  assert.deepEqual(log[0].options.allowedMentions, { parse: [] });
+  assert.deepEqual(whats(), ["send", "send", "delete"]);
+
+  await boards.sync("g", settings, { [a]: info(120) });
+  assert.deepEqual(whats().sort(), ["delete", "edit"], "going offline removes the line and edits the board");
 });

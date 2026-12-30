@@ -9,7 +9,7 @@ import {
 
 /** Checks in a row that must say "offline" before a streamer goes grey. */
 export const missesToOffline = 3;
-/** No ping or new message for a stream that was already running when the bot noticed it. */
+/** No go-live message for a stream that was already running when the bot noticed it. */
 export const freshMs = 15 * 60_000;
 
 export type Tracked = Record<string, { info: LiveInfo; misses: number }>;
@@ -35,10 +35,10 @@ export function liveMap(tracked: Tracked): LiveMap {
   return Object.fromEntries(Object.entries(tracked).map(([key, value]) => [key, value.info]));
 }
 
-/** Streamer id → the ping message sent for this stream, or "" when none was sent. */
+/** Streamer id → the go-live message sent for this stream, or "" when none was sent. */
 export type Online = Record<string, string>;
 
-export function pingChanges(settings: BoardSettings, live: LiveMap, online: Online, now: number) {
+export function liveChanges(settings: BoardSettings, live: LiveMap, online: Online, now: number) {
   const plan = planBoard(settings.streamers, live);
   const on = [...plan.featured, ...plan.more];
   const ids = new Set(on.map((item) => item.streamer.id));
@@ -47,7 +47,6 @@ export function pingChanges(settings: BoardSettings, live: LiveMap, online: Onli
   return {
     started,
     fresh,
-    ping: settings.pingRoleId ? fresh : [],
     ended: Object.keys(online).filter((id) => !ids.has(id)),
   };
 }

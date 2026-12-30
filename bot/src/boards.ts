@@ -8,9 +8,9 @@ import {
   type LiveMap,
   type LiveStreamer,
 } from "../../lib/featured/board.ts";
-import { pingText, renderBoard } from "./render.ts";
+import { liveText, renderBoard } from "./render.ts";
 import type { BoardState, State } from "./state.ts";
-import { pingChanges } from "./tracker.ts";
+import { liveChanges } from "./tracker.ts";
 
 const imageFreshMs = 5 * 60_000;
 const imageMax = 5 * 1024 * 1024;
@@ -59,6 +59,8 @@ export function createBoards(client: Client, state: State) {
   const images = new Map<string, Image>();
   const shown = new Map<string, string>();
   const reports = new Map<string, string>();
+  /** Servers whose board still has to move to the bottom. */
+  const bumps = new Set<string>();
 
   async function image(guildId: string, item: LiveStreamer) {
     const key = `${guildId}:${item.streamer.id}`;
@@ -132,20 +134,25 @@ export function createBoards(client: Client, state: State) {
     await remove(channelId, old);
   }
 
-  async function pings(board: BoardState, settings: BoardSettings, live: LiveMap) {
-    const changes = pingChanges(settings, live, board.online, Date.now());
+  /** Discord notifies about a board as "sent an image", so a line of text says who went live. */
+  async function announce(
+    board: BoardState,
+    settings: BoardSettings,
+    changes: ReturnType<typeof liveChanges>,
+  ) {
     for (const id of changes.ended) {
       await remove(board.pingChannelId, board.online[id]);
       delete board.online[id];
     }
     for (const item of changes.started) {
-      // Recorded first, so a failed ping is skipped instead of sent again every minute.
+      // Recorded first, so a failed message is skipped instead of sent again every minute.
       board.online[item.streamer.id] = "";
-      if (!changes.ping.includes(item)) continue;
+      if (!changes.fresh.includes(item)) continue;
       const channel = await textChannel(settings.channelId);
       const sent = await channel.send({
-        content: pingText(settings.pingRoleId, item),
-        allowedMentions: { roles: [settings.pingRoleId] },
+        content: liveText(settings.pingRoleId, item),
+        flags: MessageFlags.SuppressEmbeds,
+        allowedMentions: settings.pingRoleId ? { roles: [settings.pingRoleId] } : { parse: [] },
       });
       board.online[item.streamer.id] = sent.id;
       board.pingChannelId = settings.channelId;
@@ -189,7 +196,11 @@ export function createBoards(client: Client, state: State) {
         // Image names carry their time, so a new screenshot also changes the hash.
         const hash = createHash("sha256").update(JSON.stringify(components)).digest("hex");
         // In a busy channel an edit goes unseen, so a new stream moves the board to the bottom.
-        const bump = pingChanges(settings, live, board.online, Date.now()).fresh.length > 0;
+        const changes = liveChanges(settings, live, board.online, Date.now());
+        if (changes.fresh.length) bumps.add(guildId);
+        // Sent first, so it reads as the caption of the board below it.
+        await announce(board, settings, changes);
+        const bump = bumps.has(guildId);
         if (force || bump || shown.get(guildId) !== hash) {
           await post(
             board,
@@ -197,14 +208,15 @@ export function createBoards(client: Client, state: State) {
             {
               components: components as unknown as MessageCreateOptions["components"],
               files,
-              flags: MessageFlags.IsComponentsV2,
+              // Silent, because the line above already notified people.
+              flags: [MessageFlags.IsComponentsV2, MessageFlags.SuppressNotifications],
               allowedMentions: { parse: [] },
             },
             bump,
           );
           shown.set(guildId, hash);
+          bumps.delete(guildId);
         }
-        await pings(board, settings, live);
       } catch (cause) {
         error = explain(cause);
         shown.delete(guildId);

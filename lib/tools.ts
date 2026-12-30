@@ -138,7 +138,7 @@ export const streamerNotis: Tool = {
     },
     {
       q: "Will it fill my channel with messages?",
-      a: "No. There’s only ever one board. When someone goes live, the bot posts it again at the bottom of the channel and deletes the old one. If you turn on pings, the bot sends a short one when a stream starts and removes it when the stream ends.",
+      a: "No. There’s only ever one board. When someone goes live, the bot posts it again at the bottom of the channel and deletes the old one. It also sends one line saying who went live, so your notification makes sense, and removes it when the stream ends.",
     },
     {
       q: "Can every server have its own list?",
