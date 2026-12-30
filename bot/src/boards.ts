@@ -102,10 +102,16 @@ export function createBoards(client: Client, state: State) {
     );
   }
 
-  async function post(board: BoardState, channelId: string, payload: MessageCreateOptions) {
+  /** Edits the board where it is. `bump` posts it again as the newest message instead. */
+  async function post(
+    board: BoardState,
+    channelId: string,
+    payload: MessageCreateOptions,
+    bump: boolean,
+  ) {
     const channel = await textChannel(channelId);
     if (!board.messageId) board.messageId = (await findOld(channel))?.id ?? "";
-    if (board.messageId) {
+    if (board.messageId && !bump) {
       try {
         await channel.messages.edit(board.messageId, {
           components: payload.components,
@@ -120,7 +126,10 @@ export function createBoards(client: Client, state: State) {
         board.messageId = "";
       }
     }
+    // Sent before the old one is deleted, so a failed send never leaves the channel without a board.
+    const old = board.messageId;
     board.messageId = (await channel.send(payload)).id;
+    await remove(channelId, old);
   }
 
   async function pings(board: BoardState, settings: BoardSettings, live: LiveMap) {
@@ -179,13 +188,20 @@ export function createBoards(client: Client, state: State) {
         const components = renderBoard(settings, plan, names);
         // Image names carry their time, so a new screenshot also changes the hash.
         const hash = createHash("sha256").update(JSON.stringify(components)).digest("hex");
-        if (force || shown.get(guildId) !== hash) {
-          await post(board, settings.channelId, {
-            components: components as unknown as MessageCreateOptions["components"],
-            files,
-            flags: MessageFlags.IsComponentsV2,
-            allowedMentions: { parse: [] },
-          });
+        // In a busy channel an edit goes unseen, so a new stream moves the board to the bottom.
+        const bump = pingChanges(settings, live, board.online, Date.now()).fresh.length > 0;
+        if (force || bump || shown.get(guildId) !== hash) {
+          await post(
+            board,
+            settings.channelId,
+            {
+              components: components as unknown as MessageCreateOptions["components"],
+              files,
+              flags: MessageFlags.IsComponentsV2,
+              allowedMentions: { parse: [] },
+            },
+            bump,
+          );
           shown.set(guildId, hash);
         }
         await pings(board, settings, live);

@@ -9,8 +9,8 @@ import {
 
 /** Checks in a row that must say "offline" before a streamer goes grey. */
 export const missesToOffline = 3;
-/** No ping for a stream that was already running when the bot noticed it. */
-export const pingWindowMs = 15 * 60_000;
+/** No ping or new message for a stream that was already running when the bot noticed it. */
+export const freshMs = 15 * 60_000;
 
 export type Tracked = Record<string, { info: LiveInfo; misses: number }>;
 
@@ -43,12 +43,11 @@ export function pingChanges(settings: BoardSettings, live: LiveMap, online: Onli
   const on = [...plan.featured, ...plan.more];
   const ids = new Set(on.map((item) => item.streamer.id));
   const started = on.filter((item) => !(item.streamer.id in online));
+  const fresh = started.filter((item) => item.startedAt > 0 && now - item.startedAt < freshMs);
   return {
     started,
-    ping: started.filter(
-      (item) =>
-        settings.pingRoleId !== "" && item.startedAt > 0 && now - item.startedAt < pingWindowMs,
-    ),
+    fresh,
+    ping: settings.pingRoleId ? fresh : [],
     ended: Object.keys(online).filter((id) => !ids.has(id)),
   };
 }

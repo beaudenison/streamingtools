@@ -100,7 +100,7 @@ export const streamerNotis: Tool = {
   features: [
     {
       title: "One message, always current",
-      text: "The board edits itself as people go live, change games, or log off. Your channel stays clean.",
+      text: "When someone goes live, the board moves to the bottom of the channel so nobody has to scroll for it. Everything else updates in place.",
     },
     {
       title: "Twitch and Kick together",
@@ -138,7 +138,7 @@ export const streamerNotis: Tool = {
     },
     {
       q: "Will it fill my channel with messages?",
-      a: "No. It’s one message that updates itself. If you turn on pings, the bot sends a short one when a stream starts and removes it when the stream ends.",
+      a: "No. There’s only ever one board. When someone goes live, the bot posts it again at the bottom of the channel and deletes the old one. If you turn on pings, the bot sends a short one when a stream starts and removes it when the stream ends.",
     },
     {
       q: "Can every server have its own list?",

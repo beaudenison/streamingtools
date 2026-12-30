@@ -72,12 +72,14 @@ test("one message is posted, then edited, moved and restored", async () => {
 
   const live = await boards.sync("g", settings, on);
   assert.equal(live?.live[0].id, "a");
-  assert.deepEqual(log.map((item) => item.what), ["send", "edit", "send"]);
+  assert.deepEqual(log.map((item) => item.what), ["send", "send", "delete", "send"]);
   assert.equal(log[1].options.files.length, 1);
-  assert.deepEqual(log[2].options.allowedMentions, { roles: [role] });
+  assert.equal(log[2].id, log[0].id, "the old board goes away");
+  assert.equal(state.boards.g.messageId, log[1].id);
+  assert.deepEqual(log[3].options.allowedMentions, { roles: [role] });
 
   await boards.sync("g", settings, on);
-  assert.equal(log.length, 3, "one ping only");
+  assert.equal(log.length, 4, "one new board and one ping only");
 
   await boards.sync("g", settings, {});
   assert.equal(log.at(-1)?.what, "delete", "the ping goes away with the stream");
@@ -112,4 +114,43 @@ test("one message is posted, then edited, moved and restored", async () => {
   assert.equal(inner[4].components[0].url, "https://www.twitch.tv/a");
   await client.destroy();
   mock.restoreAll();
+});
+
+test("only a stream that just started moves the board to the bottom", async () => {
+  const { boards, log, messages, state, setFail } = fake();
+  const settings = {
+    ...defaultBoard,
+    channelId: "c1",
+    streamers: ["a", "b"].map((id) => ({ id, name: id, twitch: id, kick: "", pinned: false })),
+  };
+  const info = (minutes: number, title = "T") => ({
+    platform: "twitch" as const, title, game: "G", thumbnail: "", startedAt: Date.now() - minutes * 60_000,
+  });
+  const a = liveKey("twitch", "a");
+  const b = liveKey("twitch", "b");
+  const whats = () => log.splice(0).map((item) => item.what);
+
+  await boards.sync("g", settings, {});
+  whats();
+
+  await boards.sync("g", settings, { [a]: info(120) });
+  assert.deepEqual(whats(), ["edit"], "already running, so it stays put");
+
+  await boards.sync("g", settings, { [a]: info(120, "New title") });
+  assert.deepEqual(whats(), ["edit"], "a new title is an edit");
+
+  const before = state.boards.g.messageId;
+  setFail(50013);
+  await boards.sync("g", settings, { [a]: info(120), [b]: info(1) });
+  assert.deepEqual(whats(), []);
+  assert.ok(messages.has(before), "the old board stays when the new one fails");
+  assert.equal(state.boards.g.messageId, before);
+
+  setFail(0);
+  await boards.sync("g", settings, { [a]: info(120), [b]: info(1) });
+  assert.deepEqual(whats(), ["send", "delete"], "works without a ping role, and is tried again");
+  assert.equal(messages.size, 1);
+
+  await boards.sync("g", settings, { [a]: info(120) });
+  assert.deepEqual(whats(), ["edit"], "going offline is an edit");
 });

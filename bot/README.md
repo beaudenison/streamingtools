@@ -1,6 +1,7 @@
 # Streamer Notis bot
 
-Keeps one Discord message up to date with who is live on Twitch and Kick. Boards are set up at
+Keeps one Discord message up to date with who is live on Twitch and Kick, and moves it to the bottom of
+the channel when a stream starts. Boards are set up at
 [streamingtools.xyz/streamer-notis](https://www.streamingtools.xyz/streamer-notis). This is the part that talks to Discord.
 
 It runs on a small Ubuntu server, or any Linux machine with systemd that stays on. It only makes outgoing
