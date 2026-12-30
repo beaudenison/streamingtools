@@ -169,7 +169,7 @@ export const streamSetup = {
 export const homeFaqs: Faq[] = [
   {
     q: "Are these tools really free?",
-    a: "Yes. Portrait Clip, ChatGG, and Streamer Notis are all free to use. StreamSetup is the one paid service here, because we set up a server for each streamer.",
+    a: "Yes. Portrait Clip, ChatGG, and Streamer Notis are all free to use. StreamSetup is the only one you pay for, because we build your setup for you and keep it running.",
   },
   {
     q: "Do they work with Kick?",

@@ -121,21 +121,22 @@ export default function HomePage() {
       <section className="wrap block side">
         <div className="copy">
           <ToolLabel tool={streamSetup} />
-          <h2>Lose signal without ending your stream</h2>
+          <h2>Your whole setup in the cloud</h2>
           <p>
-            StreamSetup is your own streaming server in the cloud. Go live from your phone or your PC, and run it
-            all from one web page. It’s a paid service, set up by hand for each streamer.
+            You just want to go outside and stream, so let us worry about the tech. StreamSetup is a paid service
+            where we build your IRL streaming setup for you, keep it running, and make sure losing signal doesn’t
+            end your stream.
           </p>
           <Points
             items={[
-              "Shows your BRB screen when your signal drops",
-              "Switches between your phone and your PC",
-              "Streams to Twitch, Kick, and YouTube at once",
+              "Chat sees your BRB screen until your signal is back",
+              "Come home and keep streaming from your PC",
+              "Go live on Twitch, Kick, and YouTube at once",
             ]}
           />
           <div className="actions">
             <a className="btn" href={streamSetup.href} target="_blank" rel="noopener">
-              See the IRL streaming server
+              See the IRL streaming setup
             </a>
           </div>
         </div>
